@@ -37,7 +37,7 @@ public class HLAfixedArrayImpl<T extends DataElement> extends DataElementBase
 
     public HLAfixedArrayImpl(int size) {
         values  = new ArrayList<T>(size);
-
+        efactory = null;
     }
     
     public HLAfixedArrayImpl(T[] elements) {
@@ -60,43 +60,89 @@ public class HLAfixedArrayImpl<T extends DataElement> extends DataElementBase
         }
         return obound;
     }
+    
+    public int calculPaddingAfterEachElement(int sizeElement, int octetBoundary) {
+    	int padding ;
+    	int r = sizeElement % octetBoundary;
+    	if(r == 0) padding = 0;
+    	else padding = octetBoundary - r;
+    	return padding;
+    }
 
     public void encode(ByteWrapper byteWrapper) throws EncoderException {
-       byteWrapper.align(getOctetBoundary());
-       byteWrapper.putInt(values.size());
-       for (Iterator<T> it = values.iterator(); it.hasNext();) {
-           T elem  = it.next();
-           elem.encode(byteWrapper);
-       }
-    }
+        byteWrapper.align(getOctetBoundary());
+
+        //Encode each element EXCEPT last one, with padding
+        for (int i = 0; i< this.values.size() - 1; i++) {
+            T elem  = values.get(i);
+            elem.encode(byteWrapper);
+            int paddingSize = calculPaddingAfterEachElement(values.get(i).getEncodedLength(), this.getOctetBoundary()); 
+            if(paddingSize > 0) {
+            	byte[] paddingBytes = new byte[paddingSize];
+          	    for(int j =0; j<paddingSize; j++) paddingBytes[j] = 0;
+                byteWrapper.put(paddingBytes); 
+             }
+        }
+        //Last element (without padding)
+        this.values.get(this.values.size()-1).encode(byteWrapper);
+     }    
 
     public int getEncodedLength() {
-        int elength = 4;
-        for (Iterator<T> it = values.iterator(); it.hasNext();) {
-            T elem  = it.next();
+        int elength = 0;
+        int padding = calculPaddingAfterEachElement(this.values.get(0).getEncodedLength(), this.getOctetBoundary());
+        //size of with element (except last one) with padding
+        for (int i = 0; i< this.values.size() - 1; i++) {
+            T elem  = values.get(i);
             elength += elem.getEncodedLength();
+            elength += padding;
         }
+        //Last element (without padding)
+        elength += this.values.get(this.values.size()-1).getEncodedLength();
         return elength;
     }
-
+    
+    /*
     public void decode(ByteWrapper byteWrapper) throws DecoderException {
         byteWrapper.align(getOctetBoundary());
-        int nbElem = byteWrapper.getInt();
+        int nbElem = values.size();//byteWrapper.getInt();
         values.ensureCapacity(nbElem);
-        /* FIXME we may optimize this in order to avoid reallocation 
-         * we should
-         *  - verify size
-         *  - trimToSize
-         *  - clear 
-         *  - add 
-         */
+        // FIXME we may optimize this in order to avoid reallocation 
+        // we should
+        //  - verify size
+        //  - trimToSize
+        //  - clear 
+        //  - add 
+        //
         values.clear();
-        for (int i = 0; i<nbElem;++i) {
+        for (int i = 0; i<nbElem - 1;++i) {
             T elem = efactory.createElement(i);
             elem.decode(byteWrapper);
             values.add(elem);
+            //Pass the padding
+            byteWrapper.advance(this.calculPaddingAfterEachElement(elem.getEncodedLength(), this.getOctetBoundary()));
         }
+        //get last element
+        T elem = efactory.createElement(nbElem - 1);
+        elem.decode(byteWrapper);
+        values.add(elem);     
     }
+*/
+    
+    //With pre-determined structure
+    public void decode(ByteWrapper byteWrapper) throws DecoderException {
+        byteWrapper.align(getOctetBoundary());
+        int nbElem = values.size();//byteWrapper.getInt();
+        if(nbElem == 0) throw new DecoderException("HLAfixedArray is empty");
+        int padding = this.calculPaddingAfterEachElement(this.values.get(0).getEncodedLength(), this.getOctetBoundary());
+        for (int i = 0; i<nbElem - 1;++i) {
+            this.values.get(i).decode(byteWrapper);
+            //Pass the padding
+            byteWrapper.advance(padding);
+        }
+        //get last element
+        this.values.get(nbElem - 1).decode(byteWrapper);   
+    }
+
 
     public void addElement(T dataElement) {
         values.add(dataElement);

@@ -72,6 +72,7 @@ public class HLAunicodeStringImpl extends DataElementBase implements
             lower = byteWrapper.get();
             s[i] = (char)((upper << 8) + (lower << 0));
         }
+        value = new String(s);
     }
     
     public String getValue() {

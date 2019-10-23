@@ -28,6 +28,7 @@ import hla.rti1516e.encoding.DataElement;
 import hla.rti1516e.encoding.DataElementFactory;
 import hla.rti1516e.encoding.DecoderException;
 import hla.rti1516e.encoding.EncoderException;
+import hla.rti1516e.encoding.*;
 
 public class HLAvariableArrayImpl<T extends DataElement> extends DataElementBase
     implements hla.rti1516e.encoding.HLAvariableArray<T> {
@@ -36,7 +37,7 @@ public class HLAvariableArrayImpl<T extends DataElement> extends DataElementBase
     private DataElementFactory<T> efactory;
 
     public HLAvariableArrayImpl() {
-        values  = new ArrayList<T>(20);
+        values  = new ArrayList<T>();
         efactory = null;
     }
     
@@ -57,9 +58,21 @@ public class HLAvariableArrayImpl<T extends DataElement> extends DataElementBase
         efactory = factory;
     }
     
+    
+    /**
+	 * Calcul the octet boundary 
+	 * HLAVariableArray octet boundary is the max of all the values's octet boundary
+	 * If the array is empty (during decoding), octet boundray is calculated with the size of an object T
+	 * @return Value of octet boundary
+	 */
     public int getOctetBoundary() {
         /* at least 4 since we encode the size */
         int obound = 4;
+        //If the array is empty (to simple types)
+        if(this.values.isEmpty()) {
+        	T element = efactory.createElement(0);
+        	obound = Math.max(obound, element.getOctetBoundary());
+        }
         for (Iterator<T> it = values.iterator(); it.hasNext();) {
             T elem  = it.next();
             obound = Math.max(obound, elem.getOctetBoundary());
@@ -67,41 +80,116 @@ public class HLAvariableArrayImpl<T extends DataElement> extends DataElementBase
         return obound;
     }
 
+    /**
+	 * Encode the HLAVariableArray
+	 * Put in the byteWrapper : 
+	 *  - the size of the array
+	 *  - each value (expect last one) with padding
+	 *  - last value without padding
+	 * @param Object byteWrapper, initialized with the correct lenght
+	 */
     public void encode(ByteWrapper byteWrapper) throws EncoderException {
-       byteWrapper.align(getOctetBoundary());
+       byteWrapper.align(this.getOctetBoundary());
        byteWrapper.putInt(values.size());
-       for (Iterator<T> it = values.iterator(); it.hasNext();) {
-           T elem  = it.next();
-           elem.encode(byteWrapper);
+       byteWrapper.align(this.getOctetBoundary());
+       //same padding for all 
+       int paddingSize = calculPaddingAfterEachElement(values.get(0).getEncodedLength(), this.getOctetBoundary());
+       byte[] paddingBytes = new byte[paddingSize];
+       if(paddingSize > 0) {
+    	   for(int j =0; j<paddingSize; j++) paddingBytes[j] = 0;
        }
+       //Encode each element EXCEPT last one, with padding
+       for (int i = 0; i< this.values.size() - 1; i++) {
+           T elem  = values.get(i);
+           elem.encode(byteWrapper);
+           
+           if(paddingSize > 0) byteWrapper.put(paddingBytes);    
+       }
+     //Last element (without padding)
+       this.values.get(this.values.size()-1).encode(byteWrapper);
     }
+    
 
+    /**
+	 * Calcul the length necessary to encode this HLAVariableArray
+	 * The lenght is the sum of :
+	 * 		- the size lenght aligned (8)
+	 * 		- the size of each value (expect last one) with padding
+	 * 		- the size of the last value without padding
+	 * @return Lenght necessary to encode the variant
+	 */
     public int getEncodedLength() {
-        int elength = 4;
-        for (Iterator<T> it = values.iterator(); it.hasNext();) {
-            T elem  = it.next();
+        int elength = 8;
+        //int padding = calculPaddingAfterEachElement(this.values.get(0).getEncodedLength(), this.getOctetBoundary());
+        //size of with element (except last one) with padding
+        for (int i = 0; i< this.values.size() - 1; i++) {
+            T elem  = values.get(i);
             elength += elem.getEncodedLength();
+            elength += calculPaddingAfterEachElement(this.values.get(i).getEncodedLength(), this.getOctetBoundary());
         }
+        //Last element (without padding)
+        elength += this.values.get(this.values.size()-1).getEncodedLength();
         return elength;
     }
-
+    
+	/**
+	 * Calcul the size of the padding necesary after a specific value of the array
+	 * @param sizeElement : encoded lenght of a specific value
+	 * @param octetBoundary : octet boundary of the HLAVariableArray
+	 * @return size of the padding corresponding to the value
+	 */
+    public int calculPaddingAfterEachElement(int sizeElement, int octetBoundary) {
+    	int padding ;
+    	int r = sizeElement % octetBoundary;
+    	if(r == 0) padding = 0;
+    	else padding = octetBoundary - r;
+    	return padding;   	
+    }
+    
+    /**
+	 * Decode the HLAVariableArray
+	 * 2 cases possible :
+	 * - if
+	 * @param Object byteWrapper, initialized with the correct lenght, with position reset
+	 */
     public void decode(ByteWrapper byteWrapper) throws DecoderException {
-        byteWrapper.align(getOctetBoundary());
+    	byteWrapper.align(this.getOctetBoundary());
         int nbElem = byteWrapper.getInt();
-        values.ensureCapacity(nbElem);
-        /* FIXME we may optimize this in order to avoid reallocation 
-         * we should
-         *  - verify size
-         *  - trimToSize
-         *  - clear 
-         *  - add 
-         */
-        values.clear();
-        for (int i = 0; i<nbElem;++i) {
-            T elem = efactory.createElement(i);
+        byteWrapper.align(getOctetBoundary());
+        
+        if(this.efactory != null) {
+        	//Simple type : Create elements and add them to the array
+        	values.clear();
+            for (int i = 0; i<nbElem - 1;++i) {
+                T elem = efactory.createElement(i);
+                elem.decode(byteWrapper);
+                values.add(elem);
+                //Pass the padding
+                byteWrapper.advance(this.calculPaddingAfterEachElement(elem.getEncodedLength(), this.getOctetBoundary()));
+            }
+            T elem = efactory.createElement(nbElem - 1);
             elem.decode(byteWrapper);
             values.add(elem);
+        } else if(!this.values.isEmpty()){
+        	//Complexe type : decode this elements with the pre-defined structure
+        	//Encode each element EXCEPT last one, with padding
+            for (int i = 0; i< nbElem- 1; i++) {
+                T elem  = values.get(i);
+                elem.encode(byteWrapper);
+                int paddingSize = calculPaddingAfterEachElement(values.get(i).getEncodedLength(), this.getOctetBoundary()); 
+                if(paddingSize > 0) {
+                	byte[] paddingBytes = new byte[paddingSize];
+              	    for(int j =0; j<paddingSize; j++) paddingBytes[j] = 0;
+                    byteWrapper.put(paddingBytes); 
+                 }
+            }
+            //Last element (without padding)
+            this.values.get(nbElem-1).encode(byteWrapper);
+        } else {
+        	throw new DecoderException("VariableArray must have a factory, or its structure have to be predefined");
         }
+        
+        
     }
 
     public void addElement(T dataElement) {

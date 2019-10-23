@@ -45,16 +45,20 @@ public class BasicHLAfloat64BEImpl extends DataElementBase implements HLAfloat64
     public void encode(ByteWrapper byteWrapper) throws EncoderException {
         byteWrapper.align(getOctetBoundary());
         long d_as_l = Double.doubleToLongBits(value);
-        byteWrapper.put((int)(d_as_l >>> 56) & 0xFF);
-        byteWrapper.put((int)(d_as_l >>> 48) & 0xFF);
-        byteWrapper.put((int)(d_as_l >>> 40) & 0xFF);
-        byteWrapper.put((int)(d_as_l >>> 32) & 0xFF);
-        byteWrapper.put((int)(d_as_l >>> 24) & 0xFF);
-        byteWrapper.put((int)(d_as_l >>> 16) & 0xFF);
-        byteWrapper.put((int)(d_as_l >>>  8) & 0xFF);
-        byteWrapper.put((int)(d_as_l >>>  0) & 0xFF);
+        byte[] buffer = new byte[8];
+        
+        buffer[0]   = (byte)(d_as_l >>> 56);
+		buffer[1] = (byte)(d_as_l >>> 48);
+		buffer[2] = (byte)(d_as_l >>> 40);
+		buffer[3] = (byte)(d_as_l >>> 32);
+		buffer[4] = (byte)(d_as_l >>> 24);
+		buffer[5] = (byte)(d_as_l >>> 16);
+		buffer[6] = (byte)(d_as_l >>>  8);
+		buffer[7] = (byte)(d_as_l >>>  0);
+        
+		byteWrapper.put(buffer);
     }
-
+    
     
     public int getEncodedLength() {
         return 8;
@@ -62,18 +66,20 @@ public class BasicHLAfloat64BEImpl extends DataElementBase implements HLAfloat64
 
     
     public void decode(ByteWrapper byteWrapper) throws DecoderException {
-        byteWrapper.align(getOctetBoundary());
-        long d_as_l;
-        d_as_l  = 0L;
-        d_as_l += (long)((byteWrapper.get() & 0xFF) << 56);
-        d_as_l += (long)((byteWrapper.get() & 0xFF) << 48);
-        d_as_l += (long)((byteWrapper.get() & 0xFF) << 40);
-        d_as_l += (long)((byteWrapper.get() & 0xFF) << 32);
-        d_as_l += (long)((byteWrapper.get() & 0xFF) << 24);
-        d_as_l += (long)((byteWrapper.get() & 0xFF) << 16);
-        d_as_l += (long)((byteWrapper.get() & 0xFF) <<  8);
-        d_as_l += (long)((byteWrapper.get() & 0xFF) <<  0);
-        value = Double.longBitsToDouble(d_as_l);
+    	
+    	byte[] buffer = new byte[8];
+		byteWrapper.get( buffer );
+		
+		long d_as_l = (((long)buffer[0] << 56) |
+	             	  ((long)(buffer[1] & 255) << 48) |
+	            	  ((long)(buffer[2] & 255) << 40) |
+	            	  ((long)(buffer[3] & 255) << 32) |
+	            	  ((long)(buffer[4] & 255) << 24) |
+	            	  ((buffer[5] & 255) << 16) |
+	            	  ((buffer[6] & 255) <<  8) |
+	            	  ((buffer[7] & 255) <<  0));
+		value = Double.longBitsToDouble(d_as_l);
+
     }
 
     

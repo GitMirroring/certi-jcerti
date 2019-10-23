@@ -25,18 +25,16 @@ import java.util.Iterator;
 
 import hla.rti1516e.encoding.ByteWrapper;
 import hla.rti1516e.encoding.DataElement;
-import hla.rti1516e.encoding.DataElementFactory;
 import hla.rti1516e.encoding.DecoderException;
 import hla.rti1516e.encoding.EncoderException;
 
 public class HLAfixedRecordImpl extends DataElementBase
     implements hla.rti1516e.encoding.HLAfixedRecord {
 
-    private ArrayList<DataElement>            values;
-    private DataElementFactory<DataElement>   efactory;
+    private ArrayList<DataElement> values;
 
     public HLAfixedRecordImpl() {
-        values  = new ArrayList<DataElement>(10);
+        values  = new ArrayList<DataElement>();
     }
     
     public HLAfixedRecordImpl(int size) {
@@ -44,20 +42,15 @@ public class HLAfixedRecordImpl extends DataElementBase
     }
 
     public HLAfixedRecordImpl(DataElement e) {
-        values  = new ArrayList<DataElement>(10);
+        values  = new ArrayList<DataElement>();
         values.add(e);
     }
     
     public HLAfixedRecordImpl(DataElement[] elems) {
-        values  = new ArrayList<DataElement>(10);
+        values  = new ArrayList<DataElement>();
         values.addAll(Arrays.asList(elems));
     }
-    
-    public HLAfixedRecordImpl(DataElementFactory<DataElement> factory) {
-        values   = new ArrayList<DataElement>(20);
-        efactory = factory;
-    }
-    
+      
     public void add(DataElement e) {
         values.add(e);
     }
@@ -74,39 +67,49 @@ public class HLAfixedRecordImpl extends DataElementBase
 
     public void encode(ByteWrapper byteWrapper) throws EncoderException {
        byteWrapper.align(getOctetBoundary());
-       byteWrapper.putInt(values.size());
-       for (Iterator<DataElement> it = values.iterator(); it.hasNext();) {
-           DataElement elem  = it.next();
-           elem.encode(byteWrapper);
+       //Add padding at the end of each element EXCEPT the last 
+       for (int i =0; i< this.values.size() -1; i++){
+    	   DataElement e = this.values.get(i);
+           e.encode(byteWrapper);
+           int paddingSize = calculPaddingAfterEachElements(e.getEncodedLength(), this.getOctetBoundary());
+           if(paddingSize > 0) {
+        	   byte[] paddingBytes = new byte[paddingSize];
+        	   for(int j =0; j<paddingSize; j++) paddingBytes[j] = 0;
+        	   byteWrapper.put(paddingBytes);
+           }
        }
+       //last element without padding
+       this.values.get(this.values.size()-1).encode(byteWrapper);
+       
+       
     }
 
     public int getEncodedLength() {
-        int elength = 4;
-        for (Iterator<DataElement> it = values.iterator(); it.hasNext();) {
-            DataElement elem  = it.next();
-            elength += elem.getEncodedLength();
+        int elength = 0;
+        for (DataElement e :this.values) {
+           elength += e.getEncodedLength() + calculPaddingAfterEachElements(e.getEncodedLength(), this.getOctetBoundary());
         }
         return elength;
     }
 
     public void decode(ByteWrapper byteWrapper) throws DecoderException {
         byteWrapper.align(getOctetBoundary());
-        int nbElem = byteWrapper.getInt();
-        values.ensureCapacity(nbElem);
-        /* FIXME we may optimize this in order to avoid reallocation 
-         * we should
-         *  - verify size
-         *  - trimToSize
-         *  - clear 
-         *  - add 
-         */
-        values.clear();
-        for (int i = 0; i<nbElem;++i) {
-            DataElement elem = efactory.createElement(i);
-            elem.decode(byteWrapper);
-            values.add(elem);
+        for (int i =0; i< this.values.size() -1; i++){
+     	   	DataElement e = this.values.get(i);
+        	e.decode(byteWrapper);
+        	int paddingSize = calculPaddingAfterEachElements(e.getEncodedLength(), this.getOctetBoundary());
+        	byteWrapper.advance(paddingSize);
         }
+        this.values.get(this.values.size()-1).decode(byteWrapper);
+
+    }
+    
+    public int calculPaddingAfterEachElements(int sizeElement, int octetBoundary) {
+    	int padding ;
+    	int r = sizeElement % octetBoundary;
+    	if(r == 0) padding = 0;
+    	else padding = octetBoundary - r;
+    	return padding;
     }
 
     public int size() {
