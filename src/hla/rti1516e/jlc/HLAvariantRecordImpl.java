@@ -9,19 +9,42 @@ import hla.rti1516e.encoding.DataElement;
 import hla.rti1516e.encoding.DecoderException;
 import hla.rti1516e.encoding.EncoderException;
 
+
+/**
+ * HLAvariantRecordImpl is the implementation of type HLAvariantRecord
+ * It is a map witch associate a discriminant with the alternative
+ * All the discriminant have the same type T, witch can be a simpple or a complexe type
+ * The alternatives can have each a different type, simple or complexe 
+ * @param <T> Type of the discriminants. Can be a simple type or a complexe type
+ */
+
 public class HLAvariantRecordImpl<T extends DataElement> extends DataElementBase 
 	implements hla.rti1516e.encoding.HLAvariantRecord<T> {
 
 	private Map<T, DataElement> variants = new HashMap<T, DataElement>();;
 	private T discriminant;
 	
+	/**
+	 * Empty contructor of HLAvariantRecordImpl
+	 */
 	public HLAvariantRecordImpl() {
 	}
 	
+	/**
+	 * Constructor of HLAvariantRecordImpl with a discriminant T
+	 * Change the value of current discriminent but does'nt add anything to the map
+	 * @param discriminant : Discriminant of type T. All the other discriminant will have to be of the same type.
+	 */
 	public HLAvariantRecordImpl(T discriminant) {
 		this.discriminant = discriminant;
 	}
 	
+	/**
+	 * Constructor of HLAvariantRecordImpl with a discriminant T
+	 * Change the value of current discriminent and add the couple (discriminant, alternative) to the map
+	 * @param discriminant : Discriminant of type T. All the other discriminant will have to be of the same type.
+	 * @param dataElement : Alternative to associate with the discriminant. 
+	 */
 	public HLAvariantRecordImpl(T discriminant, DataElement dataElement) {
 		this.variants.put(discriminant, dataElement);
 		this.discriminant = discriminant;

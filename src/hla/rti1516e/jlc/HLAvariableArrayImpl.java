@@ -22,37 +22,53 @@ package hla.rti1516e.jlc;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
-
-import hla.rti1516e.encoding.ByteWrapper;
-import hla.rti1516e.encoding.DataElement;
-import hla.rti1516e.encoding.DataElementFactory;
-import hla.rti1516e.encoding.DecoderException;
-import hla.rti1516e.encoding.EncoderException;
 import hla.rti1516e.encoding.*;
 
+/**
+ * HLAvariableArrayImpl is the implementation of type HLAvariableArray
+ * It is an array with a variable size, wich contains elements with the same type T
+ * @param <T> Type of elements of the array. Can be a simple type or a complexe type
+ */
 public class HLAvariableArrayImpl<T extends DataElement> extends DataElementBase
     implements hla.rti1516e.encoding.HLAvariableArray<T> {
 
     private ArrayList<T>          values;
     private DataElementFactory<T> efactory;
 
+    /**
+     * Empty contructor of a HLAvariableArray
+     */
     public HLAvariableArrayImpl() {
         values  = new ArrayList<T>();
         efactory = null;
     }
     
+    /**
+     * Constructor of HLAvariableArray with an array of elements T
+     * @param elements : array of elements of type T
+     */
     public HLAvariableArrayImpl(T[] elements) {
         values = new ArrayList<T>(elements.length);
         values.addAll(Arrays.asList(elements));
         efactory = null;
     }
     
+    /**
+     * Constructor of HLAvariableArray with a factory and an array of elements
+     * @param factory : factory to create elements of type T
+     * @param elements : array of elements of type T
+     */
     public HLAvariableArrayImpl(DataElementFactory<T> factory, T[] elements) {
         values = new ArrayList<T>(elements.length);
         values.addAll(Arrays.asList(elements));
         efactory = factory;
     }
     
+    /**
+     * Constructor of HLAvariableArray with a factory and a size
+     * @param factory : factory to create elements of type T
+     * @param size : number of elements in the array
+     */
     public HLAvariableArrayImpl(DataElementFactory<T> factory, int size) {
         values   = new ArrayList<T>(size);
         efactory = factory;
@@ -149,7 +165,11 @@ public class HLAvariableArrayImpl<T extends DataElement> extends DataElementBase
     /**
 	 * Decode the HLAVariableArray
 	 * 2 cases possible :
-	 * - if
+	 * 	  - if the objets can be created with a factory and the factory is initialized, 
+	 * 	  	we create new element with the factory and add them in the array
+	 * 	  - if the factory is not initialized (for exemple for complexe types with differents structures),
+	 * 		then the structure must have been defined before the decoding
+	 * If we are not in one of the cases, throw a DecoderException
 	 * @param Object byteWrapper, initialized with the correct lenght, with position reset
 	 */
     public void decode(ByteWrapper byteWrapper) throws DecoderException {
@@ -192,22 +212,43 @@ public class HLAvariableArrayImpl<T extends DataElement> extends DataElementBase
         
     }
 
+    /**
+     * Add an element T in the array
+     * @param dataElement to add
+     */
     public void addElement(T dataElement) {
         values.add(dataElement);
     }
-
-    public int size() {
-        return values.size();
-    }
-
+    
+    /**
+     * Return the object T at a specific position
+     * @param index : position of the object
+     * @return object T at the position of the specified index
+     */
     public T get(int index) {
         return values.get(index);
     }
 
+    /**
+     * Size of the array
+     * @return the size of the array
+     */
+    public int size() {
+        return values.size();
+    }
+    
+    /**
+     * Create an iterator on the array
+     * @return iterator on the array
+     */
     public Iterator<T> iterator() {
         return values.iterator();
     }
 
+    /**
+     * Change the size of the array
+     * @param new size of the array
+     */
     public void resize(int newSize) {
         values.ensureCapacity(newSize);
     }

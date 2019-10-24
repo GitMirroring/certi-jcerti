@@ -382,13 +382,12 @@ public class SimpleTypeEncoding_Test {
 			hlaasciistring_decode.decode(byteWrapper);
 			
 			assertEquals(hlaasciistring_encode.getValue(), hlaasciistring_decode.getValue());
+			assertEquals(hlaasciistring_decode.getValue(), s);
+
 			
-		} catch (EncoderException encoderException) {
-			// TODO Auto-generated catch block
-			encoderException.printStackTrace();
-		} catch (DecoderException e) {
-			// TODO Auto-generated catch block
+		} catch (Exception e) {
 			e.printStackTrace();
+			assertTrue(false);
 		}
 	}
 	
