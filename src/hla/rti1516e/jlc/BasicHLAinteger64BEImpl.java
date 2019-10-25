@@ -77,8 +77,8 @@ public class BasicHLAinteger64BEImpl extends DataElementBase implements
     }
 
     /**
-     * Returns the size in bytes of this element's encoding.
-     * float64BE size is defined to 8 in the HLA standard
+     * Returns the size of this element's encoding.
+     * integer64BE size is defined to 8 in the HLA standard
      * @return the size in bytes of this element's encoding
      */
     public int getEncodedLength() {

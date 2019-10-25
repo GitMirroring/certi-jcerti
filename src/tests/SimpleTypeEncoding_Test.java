@@ -1,4 +1,4 @@
-package hla.rti1516e.jlc.tests;
+package tests;
 
 import hla.rti1516e.jlc.*;
 import hla.rti1516e.encoding.*;
