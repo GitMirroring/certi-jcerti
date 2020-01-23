@@ -45,7 +45,7 @@ public class HLAinteger64IntervalImpl implements HLAinteger64Interval{
 	}
 
 	/**
-	 * Compare the value of the HLAinteger64Interval to epsilon (resoluation de l'integer)
+	 * Compare the value of the HLAinteger64Interval to epsilon (resolution de l'integer)
 	 * @return true if the time is equal to epsilon, false if not
 	 */
 	@Override
@@ -55,7 +55,7 @@ public class HLAinteger64IntervalImpl implements HLAinteger64Interval{
 
 	/**
 	 * Create a new HLAinteger64Interval witch value is the sum of this and addend
-	 * @param HLAinteger64Interval to add
+	 * @param addend : HLAinteger64Interval to add
 	 * @returna new HLAinteger64Interval witch value is the sum of this and addend
 	 */
 	@Override
@@ -67,7 +67,7 @@ public class HLAinteger64IntervalImpl implements HLAinteger64Interval{
 
 	/**
 	 * Create a new HLAinteger64Interval witch value is the difference between this and addend
-	 * @param HLAinteger64Interval to addsubstract
+	 * @param subtrahend : HLAinteger64Interval to addsubstract
 	 * @returna new HLAinteger64Interval witch value is the sum of this and addend
 	 */
 	@Override

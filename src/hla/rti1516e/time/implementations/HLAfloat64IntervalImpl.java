@@ -55,7 +55,7 @@ public class HLAfloat64IntervalImpl implements HLAfloat64Interval{
 
 	/**
 	 * Create a new HLAfloat64Interval witch value is the sum of this and addend
-	 * @param HLAfloat64Interval to add
+	 * @param addend : HLAfloat64Interval to add
 	 * @returna new HLAfloat64Interval witch value is the sum of this and addend
 	 */
 	@Override
@@ -67,7 +67,7 @@ public class HLAfloat64IntervalImpl implements HLAfloat64Interval{
 
 	/**
 	 * Create a new HLAfloat64Interval witch value is the difference between this and addend
-	 * @param HLAfloat64Interval to addsubstract
+	 * @param subtrahend : HLAfloat64Interval to addsubstract
 	 * @returna new HLAfloat64Interval witch value is the sum of this and addend
 	 */
 	@Override

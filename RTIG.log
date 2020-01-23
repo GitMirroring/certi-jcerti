@@ -1,0 +1,354 @@
+date	fed-o	fed	type	level	status	comment
+1573143221	0	0	128	10	0	
+1573143228	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573143228	0	0	5	9	0	Federate "uav" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573145040	0	0	3	10	36	Federation Name : uav, Handle : 2uav - Exception
+1573145040	0	0	5	9	0	Federate "uav" joins Federation "uav"(1) with handle 3. Socket 6 - OK
+1573145630	0	0	3	10	36	Federation Name : uav, Handle : 3uav - Exception
+date	fed-o	fed	type	level	status	comment
+1573145643	0	0	128	10	0	
+1573145657	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+date	fed-o	fed	type	level	status	comment
+1573203281	0	0	128	10	0	
+1573203288	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+date	fed-o	fed	type	level	status	comment
+1573204815	0	0	128	10	0	
+1573204874	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573204940	0	0	3	10	36	Federation Name : uav, Handle : 2uav - Exception
+1573205025	0	0	3	10	36	Federation Name : uav, Handle : 3uav - Exception
+1573205840	0	0	3	10	36	Federation Name : uav, Handle : 4uav - Exception
+date	fed-o	fed	type	level	status	comment
+1573205852	0	0	128	10	0	
+1573205861	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573205882	0	0	5	10	17	Federate "uav" joins Federation "uav"Module not found - Exception
+date	fed-o	fed	type	level	status	comment
+1573206306	0	0	128	10	0	
+1573206318	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573206354	0	0	5	10	17	Federate "uav" joins Federation "uav"Module not found - Exception
+1573206404	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573208897	0	0	128	10	0	
+1573208902	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573208902	0	0	5	10	17	Federate "uav" joins Federation "uav"Module not found - Exception
+1573208915	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573208920	0	0	128	10	0	
+1573208942	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573208983	0	0	5	10	17	Federate "uav" joins Federation "uav"Module not found - Exception
+1573209104	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573209109	0	0	128	10	0	
+1573209126	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573209284	0	0	5	10	17	Federate "uav" joins Federation "uav"Module not found - Exception
+1573209284	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573221300	0	0	128	10	0	
+date	fed-o	fed	type	level	status	comment
+1573221308	0	0	128	10	0	
+1573221374	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573221467	0	0	5	10	17	Federate "uav-send" joins Federation "uav"Module not found - Exception
+date	fed-o	fed	type	level	status	comment
+1573221827	0	0	128	10	0	
+1573221874	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573221934	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573222051	1	2	7	9	0	Federate 2 resign federation(1) - OK
+1573222051	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573222128	0	0	128	10	0	
+1573222170	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573222178	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573225307	0	0	3	10	36	Federation Name : uav, Handle : 2uav - Exception
+1573225307	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 3. Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573225984	0	0	128	10	0	
+1573226016	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573226023	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573226082	0	0	3	10	36	Federation Name : uav, Handle : 2uav - Exception
+1573226082	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 3. Socket 6 - OK
+1573226087	0	0	3	10	36	Federation Name : uav, Handle : 3uav - Exception
+1573226087	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 4. Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573226101	0	0	128	10	0	
+1573226153	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573226153	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573226165	0	0	128	10	0	
+1573226178	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573226178	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573226244	0	0	128	10	0	
+1573226272	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573226272	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573226451	0	0	3	10	36	Federation Name : uav, Handle : 2uav - Exception
+1573226451	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 3. Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573226462	0	0	128	10	0	
+1573226470	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573226470	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573226537	0	0	3	10	36	Federation Name : uav, Handle : 2uav - Exception
+1573226537	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 3. Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573549117	0	0	128	10	0	
+1573549204	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573549204	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573549619	1	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1573549654	1	2	43	6	0	Register Object Class = 7 - OK
+1573550179	1	2	7	9	0	Federate 2 resign federation(1) - OK
+1573550179	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573550222	0	0	128	10	0	
+1573550228	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573550228	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573550656	0	0	3	10	36	Federation Name : uav, Handle : 2uav - Exception
+1573550656	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 3. Socket 6 - OK
+1573550660	0	0	3	10	36	Federation Name : uav, Handle : 3uav - Exception
+1573550660	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 4. Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573550665	0	0	128	10	0	
+1573550671	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573550671	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573550794	0	0	128	10	0	
+1573550840	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573550840	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573550869	1	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1573550871	1	2	43	6	0	Register Object Class = 7 - OK
+1573550985	1	2	7	9	0	Federate 2 resign federation(1) - OK
+1573550985	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573551010	0	0	128	10	0	
+1573551015	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573551015	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573551319	0	0	3	10	36	Federation Name : uav, Handle : 2uav - Exception
+1573551319	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 3. Socket 6 - OK
+1573551378	0	0	3	10	36	Federation Name : uav, Handle : 3uav - Exception
+1573551378	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 4. Socket 6 - OK
+1573551390	1	4	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1573551390	1	4	43	6	0	Register Object Class = 7 - OK
+1573551420	1	4	7	9	0	Federate 4 resign federation(1) - OK
+1573551420	0	0	1	9	0	Socket 6 - OK
+1573551491	0	0	3	10	36	Federation Name : uav, Handle : 4uav - Exception
+1573551491	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 5. Socket 6 - OK
+1573551491	1	5	33	10	28	Publish Object Class = 7, # of att. = 2Federate Handle <4> not found. - Exception
+1573551504	1	5	7	9	0	Federate 5 resign federation(1) - OK
+1573551504	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573551513	0	0	128	10	0	
+1573551517	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573551517	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573551517	1	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1573551517	1	2	43	6	0	Register Object Class = 7 - OK
+1573551556	1	2	49	6	0	Delete ObjID = 3 - OK
+1573551556	1	2	7	9	0	Federate 2 resign federation(1) - OK
+1573551556	0	0	4	9	0	Federation Name "uav" (1) destroyed - OK
+1573551556	0	0	1	9	0	Socket 6 - OK
+1573551977	0	0	3	9	0	Federation Name : uav, Handle : 2 created - OK
+1573551977	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(2) with handle 2. Socket 6 - OK
+1573552083	0	0	3	10	36	Federation Name : uav, Handle : 3uav - Exception
+1573552083	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(2) with handle 3. Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573553367	0	0	128	10	0	
+1573553373	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573553373	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573553570	0	0	3	10	36	Federation Name : uav, Handle : 2uav - Exception
+1573553570	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 3. Socket 6 - OK
+1573553584	1	3	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1573553584	1	3	43	6	0	Register Object Class = 7 - OK
+1573553624	1	3	49	6	0	Delete ObjID = 4 - OK
+1573553624	1	3	7	9	0	Federate 3 resign federation(1) - OK
+1573553624	0	0	4	9	0	Federation Name "uav" (1) destroyed - OK
+1573553624	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573553811	0	0	128	10	0	
+1573553820	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573553820	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573553820	1	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1573553820	1	2	43	6	0	Register Object Class = 7 - OK
+1573553827	1	2	7	9	0	Federate 2 resign federation(1) - OK
+1573553827	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573553931	0	0	128	10	0	
+1573553937	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573553937	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573553988	0	0	3	10	36	Federation Name : uav, Handle : 2uav - Exception
+1573553988	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 3. Socket 6 - OK
+1573554153	0	0	3	10	36	Federation Name : uav, Handle : 3uav - Exception
+1573554153	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 4. Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573554769	0	0	128	10	0	
+1573554777	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573554777	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573554777	1	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1573554777	1	2	43	6	0	Register Object Class = 7 - OK
+1573554793	1	2	7	9	0	Federate 2 resign federation(1) - OK
+1573554793	0	0	1	9	0	Socket 6 - OK
+1573554830	0	0	3	10	36	Federation Name : uav, Handle : 2uav - Exception
+1573554831	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 3. Socket 6 - OK
+1573554873	0	0	3	10	36	Federation Name : uav, Handle : 3uav - Exception
+1573554873	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 4. Socket 6 - OK
+1573554873	1	4	33	10	28	Publish Object Class = 7, # of att. = 2Federate Handle <2> not found. - Exception
+1573554878	1	4	7	9	0	Federate 4 resign federation(1) - OK
+1573554878	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573554888	0	0	128	10	0	
+1573554894	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573554894	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573554894	1	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1573554894	1	2	43	6	0	Register Object Class = 7 - OK
+1573554897	1	2	7	9	0	Federate 2 resign federation(1) - OK
+1573554897	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573555184	0	0	128	10	0	
+1573555197	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573555197	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573555197	1	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1573555197	1	2	43	6	0	Register Object Class = 7 - OK
+1573555236	1	2	49	6	0	Delete ObjID = 3 - OK
+1573555236	1	2	7	9	0	Federate 2 resign federation(1) - OK
+1573555236	0	0	4	9	0	Federation Name "uav" (1) destroyed - OK
+1573555236	0	0	1	9	0	Socket 6 - OK
+1573564002	0	0	3	9	0	Federation Name : uav, Handle : 2 created - OK
+1573564002	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(2) with handle 2. Socket 6 - OK
+1573564002	2	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1573564002	2	2	43	6	0	Register Object Class = 7 - OK
+1573564022	2	2	7	9	0	Federate 2 resign federation(2) - OK
+1573564022	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1573564334	0	0	128	10	0	
+date	fed-o	fed	type	level	status	comment
+1573564347	0	0	128	10	0	
+1573564355	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573564355	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573564355	1	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1573564355	1	2	43	6	0	Register Object Class = 7 - OK
+1573564366	1	2	7	9	0	Federate 2 resign federation(1) - OK
+1573564366	0	0	1	9	0	Socket 6 - OK
+1573564401	0	0	3	10	36	Federation Name : uav, Handle : 2uav - Exception
+1573564401	0	0	5	9	0	Federate "uav-receive" joins Federation "uav"(1) with handle 3. Socket 6 - OK
+1573564401	1	3	37	10	28	Subscribe Object Class = 7, # of att. = 2Federate Handle <2> not found. - Exception
+1573567655	1	3	7	9	0	Federate 3 resign federation(1) - OK
+1573567655	0	0	1	9	0	Socket 6 - OK
+1573574943	0	0	3	10	36	Federation Name : uav, Handle : 3uav - Exception
+1573574943	0	0	5	9	0	Federate "uav-receive" joins Federation "uav"(1) with handle 4. Socket 6 - OK
+1573574943	1	4	37	10	28	Subscribe Object Class = 7, # of att. = 2Federate Handle <2> not found. - Exception
+1573574970	0	0	3	10	36	Federation Name : uav, Handle : 4uav - Exception
+1573574970	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 5. Socket 7 - OK
+1573574970	1	5	33	10	28	Publish Object Class = 7, # of att. = 2Federate Handle <2> not found. - Exception
+1573579318	1	4	7	9	0	Federate 4 resign federation(1) - OK
+1573579318	0	0	1	9	0	Socket 6 - OK
+1573579320	1	5	7	9	0	Federate 5 resign federation(1) - OK
+1573579320	0	0	1	9	0	Socket 7 - OK
+date	fed-o	fed	type	level	status	comment
+1573724968	0	0	128	10	0	
+1573724978	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1573724978	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1573724978	1	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1573724978	1	2	43	6	0	Register Object Class = 7 - OK
+1573724983	1	2	49	6	0	Delete ObjID = 3 - OK
+1573724983	1	2	7	9	0	Federate 2 resign federation(1) - OK
+1573724983	0	0	4	9	0	Federation Name "uav" (1) destroyed - OK
+1573724983	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1574065229	0	0	128	10	0	
+1574065233	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1574065233	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1574065233	1	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1574065233	1	2	43	6	0	Register Object Class = 7 - OK
+1574065244	1	2	12	8	0	Label "InitSync" registered. Tag is "   InitSync" - OK
+1574065244	1	2	15	8	0	Label "InitSync" ended - OK
+1574067102	1	2	7	9	0	Federate 2 resign federation(1) - OK
+1574067102	0	0	1	9	0	Socket 6 - OK
+1574067114	0	0	3	10	36	Federation Name : uav, Handle : 2uav - Exception
+1574067114	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 3. Socket 6 - OK
+1574067128	1	3	33	10	28	Publish Object Class = 7, # of att. = 2Federate Handle <2> not found. - Exception
+1574067139	1	3	7	9	0	Federate 3 resign federation(1) - OK
+1574067139	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1574067572	0	0	128	10	0	
+1574067577	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1574067577	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1574067577	1	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1574067577	1	2	43	6	0	Register Object Class = 7 - OK
+1574067585	1	2	12	8	0	Label "InitSync" registered. Tag is "   InitSync" - OK
+1574067585	1	2	15	8	0	Label "InitSync" ended - OK
+date	fed-o	fed	type	level	status	comment
+1574067637	0	0	128	10	0	
+1574067645	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1574067645	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1574067645	1	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1574067645	1	2	43	6	0	Register Object Class = 7 - OK
+1574067720	1	2	7	9	0	Federate 2 resign federation(1) - OK
+1574067720	0	0	1	9	0	Socket 6 - OK
+1574067722	0	0	3	10	36	Federation Name : uav, Handle : 2uav - Exception
+1574067722	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 3. Socket 6 - OK
+1574067722	1	3	33	10	28	Publish Object Class = 7, # of att. = 2Federate Handle <2> not found. - Exception
+1574067753	1	3	7	9	0	Federate 3 resign federation(1) - OK
+1574067753	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1574067759	0	0	128	10	0	
+1574067767	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1574067767	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1574067767	1	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1574067767	1	2	43	6	0	Register Object Class = 7 - OK
+1574067854	1	2	12	8	0	Label "InitSync" registered. Tag is "   InitSync" - OK
+1574067928	1	2	15	8	0	Label "InitSync" ended - OK
+1574068158	1	2	7	9	0	Federate 2 resign federation(1) - OK
+1574068158	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1574068162	0	0	128	10	0	
+1574068171	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1574068171	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1574068171	1	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1574068171	1	2	43	6	0	Register Object Class = 7 - OK
+1574068181	1	2	12	8	0	Label "InitSync" registered. Tag is "   InitSync" - OK
+1574068188	1	2	15	8	0	Label "InitSync" ended - OK
+1574068407	1	2	7	9	0	Federate 2 resign federation(1) - OK
+1574068407	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1574072207	0	0	128	10	0	
+1574072213	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1574072213	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1574072213	1	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1574072213	1	2	43	6	0	Register Object Class = 7 - OK
+1574072229	1	2	12	8	0	Label "InitSync" registered. Tag is "   InitSync" - OK
+1574072229	1	2	15	8	0	Label "InitSync" ended - OK
+1574073184	1	2	7	9	0	Federate 2 resign federation(1) - OK
+1574073184	0	0	1	9	0	Socket 6 - OK
+date	fed-o	fed	type	level	status	comment
+1574073583	0	0	128	10	0	
+date	fed-o	fed	type	level	status	comment
+1574073808	0	0	128	10	0	
+date	fed-o	fed	type	level	status	comment
+1574073826	0	0	128	10	0	
+1574074068	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1574074068	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1574074068	1	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1574074068	1	2	43	6	0	Register Object Class = 7 - OK
+1574074077	1	2	12	8	0	Label "InitSync" registered. Tag is "   InitSync" - OK
+1574074077	1	2	15	8	0	Label "InitSync" ended - OK
+date	fed-o	fed	type	level	status	comment
+1574074672	0	0	128	10	0	
+1574074738	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1574074738	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1574074738	1	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1574074738	1	2	43	6	0	Register Object Class = 7 - OK
+1574081131	1	2	7	9	0	Federate 2 resign federation(1) - OK
+1574081131	0	0	1	9	0	Socket 6 - OK
+1574081238	0	0	3	10	36	Federation Name : uav, Handle : 2uav - Exception
+1574081238	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 3. Socket 6 - OK
+1574081238	1	3	33	10	28	Publish Object Class = 7, # of att. = 2Federate Handle <2> not found. - Exception
+1574081261	1	3	7	9	0	Federate 3 resign federation(1) - OK
+1574081261	0	0	1	9	0	Socket 6 - OK
+1574081303	0	0	3	10	36	Federation Name : uav, Handle : 3uav - Exception
+1574081303	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 4. Socket 6 - OK
+1574081303	1	4	33	10	28	Publish Object Class = 7, # of att. = 2Federate Handle <2> not found. - Exception
+date	fed-o	fed	type	level	status	comment
+1574081312	0	0	128	10	0	
+1574081319	0	0	3	9	0	Federation Name : uav, Handle : 1 created - OK
+1574081319	0	0	5	9	0	Federate "uav-send" joins Federation "uav"(1) with handle 2. Socket 6 - OK
+1574081319	1	2	33	7	0	Publish Object Class = 7, # of att. = 2 - OK
+1574081319	1	2	43	6	0	Register Object Class = 7 - OK
+1574081322	1	2	12	8	0	Label "InitSync" registered. Tag is "   InitSync" - OK
+1574081322	1	2	15	8	0	Label "InitSync" ended - OK
+1574081343	1	2	7	9	0	Federate 2 resign federation(1) - OK
+1574081343	0	0	1	9	0	Socket 6 - OK

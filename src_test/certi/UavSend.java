@@ -159,7 +159,9 @@ public class UavSend  {
              // Uses closeConnexion so the federate can stops running. 
              // No rtia alive with this code.
             ((CertiRtiAmbassador) rtia).closeConnexion();
-           }     } // run federate
+        }     
+    } // run federate
+    
     public static void main(String[] args) throws Exception {
         new UavSend().runFederate();
     }
@@ -227,7 +229,6 @@ public class UavSend  {
         public void timeAdvanceGrant(LogicalTime theTime) 
 				throws InvalidFederationTime, FederateInternalError, TimeAdvanceWasNotInProgress {
             //super.timeAdvanceGrant(theTime);
-            
             localHlaTime = new CertiLogicalTime(((CertiLogicalTime) theTime).getTime());
             timeAdvance = new CertiLogicalTime(((CertiLogicalTime) localHlaTime).getTime() 
                                                + ((CertiLogicalTime) timeStep).getTime());
