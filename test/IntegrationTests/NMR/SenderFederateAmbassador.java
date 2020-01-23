@@ -7,6 +7,9 @@ import hla.rti1516e.exceptions.*;
 import hla.rti1516e.impl.CertiAttributeHandleSet;
 import hla.rti1516e.jlc.NullFederateAmbassador;
 
+/**
+ * FederateAmbassador specific to send values to a federation
+ */
 public class SenderFederateAmbassador extends NullFederateAmbassador {
         public boolean isCreator;
         public LogicalTime localHlaTime;

@@ -28,7 +28,11 @@ public class SendandReceiveValues_TAR {
     private static final double BLOCKING_TIME = 0.1;
     private final float expectedFloat = 21;
     private final String expectedString = "Test";
-    private LogicalTime expectedTime = new CertiLogicalTime1516E(5.3);
+    /**
+     * updateTimeTARSender is used to set update time of the sender, but also to make the UAV,
+     * so we have to set it here to check test result in the sender
+     */
+    private LogicalTime updateTimeTARSender = new CertiLogicalTime1516E(5.3);
 
     RTIambassador rtia_send;
     SenderFederateAmbassador mya_send;
@@ -37,9 +41,10 @@ public class SendandReceiveValues_TAR {
     public static AtomicBoolean syncroPoint = new AtomicBoolean(false);
 
     /**
-     *  Test the connection service
-     *  Succeed if connection went well
-     *  Fail if an error occurs
+     * TAR test
+     * Create 2 thread, one to create a Sender and this other one a Receiver
+     * Sender will send value
+     * Receiver receive this value and check if time and value are corrects
      */
     @Test
     public void test() {
@@ -56,7 +61,7 @@ public class SendandReceiveValues_TAR {
             Callable<Boolean> callableSender = new Callable<Boolean>() {
                 @Override
                 public Boolean call() throws Exception {
-                    return sender.send(expectedFloat, expectedString, expectedTime);
+                    return sender.send(expectedFloat, expectedString, updateTimeTARSender);
                 }
             };
             FutureTask<Boolean> ftSender = new FutureTask<>(callableSender);
@@ -64,7 +69,7 @@ public class SendandReceiveValues_TAR {
             Callable<Boolean> callableReceiver = new Callable<Boolean>() {
                 @Override
                 public Boolean call() throws Exception {
-                    return receiver.receive(expectedFloat, expectedString, expectedTime);
+                    return receiver.receive(expectedFloat, expectedString, updateTimeTARSender);
                 }
             };
             FutureTask<Boolean> ftReceiver = new FutureTask<>(callableReceiver);

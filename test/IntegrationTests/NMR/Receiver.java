@@ -11,23 +11,28 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 
+/**
+ * Class Receiver witch create a new specific FederateAmbassador
+ * And manage connection to a federation to receive values
+ */
 public class Receiver {
 
+    //Set times values : initialize all variables here
+    private double timeStepNMRreceiver = 20.0;
+    private double updateTimeNMRreceiver = 0.2;
+    private double lookaheadReceiver = 0.1;
 
-    //Set expected values in test
     private static final double BLOCKING_TIME = 0.1;
-   
-    //Set times values
-    //FIXME: check if this parameters are used elsewhere and replace the  hard coded values
-   double timeStepNMRreceiver = 20.0;
-   double updateTimeNMRreceiver = 0.2;
-   double lookaheadReceiver = 0.1;
+    private RTIambassador rtia_receive;
+    private ReceiverFederateAmbassador mya_receive;
 
-
-   // private static final double BLOCKING_TIME = 0.1;
-    RTIambassador rtia_receive;
-    ReceiverFederateAmbassador mya_receive;
-
+    /**
+     * Function called by the test to create a new federate and listen a federation to receive and check values
+     * @param expectedFloat : float value expected to received by the RAV
+     * @param expectedString : String value expected to received by the RAV
+     * @param expectedTime : time we expect for the RAV
+     * @return true if everything work fine and received time/values match, false if not. This result is used to defined test result
+     */
     public boolean receive(float expectedFloat, String expectedString, LogicalTime expectedTime)
             throws IOException, InterruptedException, RTIinternalError, CallNotAllowedFromWithinCallback {
 

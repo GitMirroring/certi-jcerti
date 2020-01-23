@@ -15,6 +15,10 @@ import hla.rti1516e.jlc.NullFederateAmbassador;
 
 import java.util.Set;
 
+/**
+ * FederateAmbassador specific to receive values to a federation
+ * and check if the values are expected values
+ */
 public class ReceiverFederateAmbassador extends NullFederateAmbassador {
 
         public LogicalTime localHlaTime;
@@ -23,9 +27,7 @@ public class ReceiverFederateAmbassador extends NullFederateAmbassador {
         public LogicalTime  timeAdvance;
         public LogicalTime updateTime;
         public double updateTime1;
-        public boolean timeConstrained;
         public boolean timeAdvanceGranted;
-        public boolean timeRegulator;
         public boolean synchronizationSuccess;
         public boolean synchronizationFailed;
         public boolean inPause;
@@ -34,7 +36,6 @@ public class ReceiverFederateAmbassador extends NullFederateAmbassador {
         public RTIambassador rtia;
         public AttributeHandleSet attributes;
 
-        public ObjectInstanceHandle myObject;
         public AttributeHandle textAttributeHandle;
         public AttributeHandle fomAttributeHandle;
 
@@ -53,16 +54,10 @@ public class ReceiverFederateAmbassador extends NullFederateAmbassador {
                 RTIinternalError,
                 ObjectClassNotDefined,
                 AttributeNotDefined,
-                OwnershipAcquisitionPending,
                 SaveInProgress,
                 RestoreInProgress,
-                //ConcurrentAccessAttempted, 
-                ObjectClassNotPublished,
                 NotConnected,
-                InvalidObjectClassHandle,
-                ObjectInstanceNameInUse,
-                ObjectInstanceNameNotReserved
-        //ObjectAlreadyRegistered 
+                InvalidObjectClassHandle
         {
             this.rtia = rtia;
             try {
@@ -89,9 +84,7 @@ public class ReceiverFederateAmbassador extends NullFederateAmbassador {
             timeStep = new CertiLogicalTime1516E(timeStepArg);
             updateTime = new CertiLogicalTime1516E(updateTimeArg);
 
-
-            // The time is advanced by adding localHlaTime + timeStep; starts with (0.0+timeStepArg)            
-            //timeAdvance = new CertiLogicalTime1516E(timeStepArg);
+            // The time is advanced by adding localHlaTime + timeStep; starts with (0.0+timeStepArg)
             timeAdvance = new CertiLogicalTime1516E(((CertiLogicalTime1516E) timeStep).getTime());
 
             timeAdvanceGranted = false;
@@ -325,6 +318,12 @@ public class ReceiverFederateAmbassador extends NullFederateAmbassador {
             System.out.println();
         }
 
+    /**
+     * Function to set the expected values, called by the Receiver
+     * @param expectedFloat : float value expected to received by the RAV
+     * @param expectedString : String value expected to received by the RAV
+     * @param expectedTime : time we expect for the RAV
+     */
         public void setExpectedValues(double expectedTime, float expectedFloat, String expectedString) {
             this.expectedTime = expectedTime;
             this.expectedFloat = expectedFloat;

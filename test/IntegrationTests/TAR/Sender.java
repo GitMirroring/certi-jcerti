@@ -17,9 +17,9 @@ import java.net.URL;
 public class Sender {
 
     //Set times values
-    private double updateTime; //Set with parameter expectedTime, to check if the time is correct at test end (in Receiver)
-    private final double timeStep = 10.0;
-    private final double lookAhead = 0.1;
+    private double updateTimeTAR; //Set with parameter expectedTime, to check if the time is correct at test end (in Receiver)
+    private final double timeStepTAR = 10.0;
+    private final double lookAheadTAR = 0.1;
 
     private static final double BLOCKING_TIME = 0.1;
 
@@ -27,9 +27,9 @@ public class Sender {
     SenderFederateAmbassador mya_send;
     boolean senderIsCreator;
 
-    public boolean send(float expectedFloat, String expectedString, LogicalTime expectedTime) throws IOException, InterruptedException {
+    public boolean send(float expectedFloat, String expectedString, LogicalTime updateTime) throws IOException, InterruptedException {
 
-        updateTime = ((CertiLogicalTime1516E)expectedTime).getTime();
+        this.updateTimeTAR = ((CertiLogicalTime1516E)updateTime).getTime();
 
         //Initialize values
         RtiFactory factory = null;
@@ -102,8 +102,7 @@ public class Sender {
         //Initialize Federate Ambassador
         try {
             System.out.println("Sender ------- 4. Initialize Federate Ambassador");
-            double updateTime = ((CertiLogicalTime1516E) expectedTime).getTime();
-            mya_send.initialize(rtia_send, timeStep, updateTime, lookAhead);
+            mya_send.initialize(rtia_send, timeStepTAR, updateTimeTAR, lookAheadTAR);
         } catch (Exception e) {
             e.printStackTrace();
             return false;

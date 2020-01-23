@@ -28,14 +28,15 @@ public class SendandReceiveValues_NMR {
     private static final double BLOCKING_TIME = 0.1;
     private final float expectedFloat = 21;
     private final String expectedString = "Test";
-    private final LogicalTime expectedTime = new CertiLogicalTime1516E(5.3);
+    private final LogicalTime updateTimeNMRSender = new CertiLogicalTime1516E(0.2);
 
     public static AtomicBoolean syncroPoint = new AtomicBoolean(false);
 
     /**
-     *  Test the connection service
-     *  Succeed if connection went well
-     *  Fail if an error occurs
+     * NMR test
+     * Create 2 thread, one to create a Sender and this other one a Receiver
+     * Sender will send value
+     * Receiver receive this value and check if time and value are corrects
      */
     @Test
     public void test() {
@@ -49,22 +50,27 @@ public class SendandReceiveValues_NMR {
             Sender sender = new Sender();
             Receiver receiver = new Receiver();
 
+            //Creation of thread for the Sender
             Callable<Boolean> callableSender = new Callable<Boolean>() {
                 @Override
                 public Boolean call() throws Exception {
-                    return sender.send(expectedFloat, expectedString, expectedTime);
+                    return sender.send(expectedFloat, expectedString, updateTimeNMRSender);
                 }
             };
             FutureTask<Boolean> ftSender = new FutureTask<>(callableSender);
 
+            //Creation of thread for the Receiver
             Callable<Boolean> callableReceiver = new Callable<Boolean>() {
                 @Override
                 public Boolean call() throws Exception {
-                    return receiver.receive(expectedFloat, expectedString, expectedTime);
+                    //Send updateTimeNMRSender value to receiver because it use for the UAV
+                    //And we need to check RAV time to validate the test
+                    return receiver.receive(expectedFloat, expectedString, updateTimeNMRSender);
                 }
             };
             FutureTask<Boolean> ftReceiver = new FutureTask<>(callableReceiver);
 
+            //Execution of the two threads in the same time
             ExecutorService executor = Executors.newFixedThreadPool(2);
             executor.execute(ftSender);
             executor.execute(ftReceiver);
@@ -91,6 +97,7 @@ public class SendandReceiveValues_NMR {
             e.printStackTrace();
             Assert.fail();
         } finally {
+            //Disconnect and destroy federation and RTIG
             try {
                 RTIExecutor.killRTIG();
             } catch (RTIinternalError rtIinternalError) {

@@ -14,6 +14,10 @@ import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
 
+/**
+ * Class Sender witch create a new specific FederateAmbassador
+ * And manage connection to a federation to send values
+ */
 public class Sender {
 
     private static final double BLOCKING_TIME = 0.1;
@@ -22,8 +26,7 @@ public class Sender {
     private boolean senderIsCreator;
 
     //Set times values
-    //FIXME warning updatetime
-    private double updateTime; //Set with parameter expectedTime, to check if the time is correct at test end (in Receiver)
+    private double updateTimeNMRSender; //Set with parameter expectedTime, to check if the time is correct at test end (in Receiver)
     private final double timeStepNMRsender = 10.0;
     private final double lookaheadSender = 0.1;
     
@@ -33,9 +36,18 @@ public class Sender {
     // But be carefull with the names:
     // - the expected value RAV(t') for the Receiver corresponds to the uav(t') made
     // by the Sender, t'=localtime + updateTime
-    public boolean send(float expectedFloat, String expectedString, LogicalTime expectedTime) throws IOException, InterruptedException {
 
-        updateTime = ((CertiLogicalTime1516E)expectedTime).getTime();
+    /**
+     * Function called by the test to create a new federate and listen a federation to receive and check values
+     * @param expectedFloat : float value expected to received by the RAV
+     * @param expectedString : String value expected to received by the RAV
+     * @param updateTime : updateTime for the federate sender. This time is set here because it used to made the UAV
+     *                   and we need to know UAV time to check if RAV time if correct
+     * @return true if everything work fine, false if not. This result is used to defined test result
+     */
+    public boolean send(float expectedFloat, String expectedString, LogicalTime updateTime) throws IOException, InterruptedException {
+
+        updateTimeNMRSender = ((CertiLogicalTime1516E)updateTime).getTime();
 
         //Initialize values
         RtiFactory factory = null;
@@ -109,8 +121,8 @@ public class Sender {
          try {
             System.out.println("Sender ------- 4. Initialize Federate Ambassador");
             // FIXME: why the update time is the expected time?
-            double updateTime = ((CertiLogicalTime1516E) expectedTime).getTime();
-           mya_send.initialize(rtia_send, timeStepNMRsender, updateTime, lookaheadSender);
+            // Because UAV is made with time t = updateTime
+           mya_send.initialize(rtia_send, timeStepNMRsender, updateTimeNMRSender, lookaheadSender);
             //mya_send.initialize(rtia_send, timeStep, updateTime, lookAhead);
         } catch (Exception e) {
             e.printStackTrace();

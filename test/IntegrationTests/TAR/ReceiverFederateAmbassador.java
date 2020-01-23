@@ -15,6 +15,10 @@ import hla.rti1516e.jlc.NullFederateAmbassador;
 
 import java.util.Set;
 
+/**
+ * FederateAmbassador specific to receive values to a federation
+ * and check if the values are expected values
+ */
 public class ReceiverFederateAmbassador extends NullFederateAmbassador {
 
         public LogicalTime localHlaTime;
@@ -325,6 +329,12 @@ public class ReceiverFederateAmbassador extends NullFederateAmbassador {
             System.out.println();
         }
 
+    /**
+     * Function to set the expected values, called by the Receiver
+     * @param expectedFloat : float value expected to received by the RAV
+     * @param expectedString : String value expected to received by the RAV
+     * @param expectedTime : time we expect for the RAV
+     */
         public void setExpectedValues(double expectedTime, float expectedFloat, String expectedString) {
             this.expectedTime = expectedTime;
             this.expectedFloat = expectedFloat;
