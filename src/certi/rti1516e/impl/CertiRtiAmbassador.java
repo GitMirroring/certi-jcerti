@@ -246,6 +246,71 @@ public class CertiRtiAmbassador implements RTIambassador {
     }
 
     /**
+     * WARNING : THIS FUNCTION DOESN'T RESPECT HLA1516E
+     * IT WAS MADE AT THE DEMANDE OF ISAE
+     *
+     * The Create Federation Execution service shall create a new federation execution and add it to the set of
+     * supported federation executions. Each federation execution created by this service shall be independent of
+     * all other federation executions, and there shall be no intercommunication within the RTI between federation
+     * executions.
+     * The RTI shall load the supplied MIM if specified; otherwise, it shall automatically load the standard MIM
+     * (see Annex G). The MIM shall be loaded before any supplied FOM module is loaded. If a MIM argument is
+     * supplied, the supplied MIM module designator shall not be “HLAstandardMIM.”
+     * At least one FOM module shall be supplied.
+     * The FOM modules supplied, together with the default or supplied MIM, shall result in a compliant FDD.
+     * The FOM module designators argument identifies the FOM modules that, together with the MIM, shall
+     * furnish the FDD for the federation execution to be created.
+     * @param federationExecutionName : name of the federation execution
+     * @param fomName : fom file name
+
+     */
+    public void createFederationExecution(  String federationExecutionName, String fomName)
+            throws CouldNotCreateLogicalTimeFactory,
+            InconsistentFDD,
+            ErrorReadingFDD,
+            CouldNotOpenFDD,
+            ErrorReadingMIM,
+            CouldNotOpenMIM,
+            DesignatorIsHLAstandardMIM,
+            FederationExecutionAlreadyExists,
+            NotConnected,
+            RTIinternalError
+    {
+        if(rtiaProcess == null){
+            throw new NotConnected("RTIA not connected");
+        }
+        if(federationExecutionName == null || federationExecutionName.length() == 0) {
+            throw new RTIinternalError("Incorrect or empty federation execution name");
+        }
+
+        if(fomName == null || fomName == "") {
+            throw new RTIinternalError("Incorrect or empty fomModule file name");
+        }
+
+        CreateFederationExecution1516E_V2 request = new CreateFederationExecution1516E_V2();
+        request.setFederationName(federationExecutionName);
+        request.setFomName(fomName);
+
+        try {
+            processRequest(request);
+        } catch (FederationExecutionAlreadyExists ex) {
+            throw ex;
+        } catch (CouldNotOpenFDD ex) {
+            throw ex;
+        } catch (ErrorReadingFDD ex) {
+            throw ex;
+        } catch (RTIinternalError ex) {
+            throw ex;
+        } catch (RuntimeException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            LOGGER.log(Level.SEVERE, "Unexpected exception caught", ex);
+            throw new RTIinternalError("Unexpected exception caught.");
+        }
+
+    }
+
+    /**
      * The Create Federation Execution service shall create a new federation execution and add it to the set of
      * supported federation executions. Each federation execution created by this service shall be independent of
      * all other federation executions, and there shall be no intercommunication within the RTI between federation
@@ -3987,6 +4052,7 @@ public class CertiRtiAmbassador implements RTIambassador {
     }
 
     private void callFederateAmbassador(CertiMessage message) throws RTIinternalError {
+                System.out.println("Call federate amabassador : " + message.getType().toString());
         try {
             switch (message.getType()) {
                 case SYNCHRONIZATION_POINT_REGISTRATION_SUCCEEDED:
