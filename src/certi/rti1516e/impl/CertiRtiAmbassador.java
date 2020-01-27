@@ -262,19 +262,13 @@ public class CertiRtiAmbassador implements RTIambassador {
      * furnish the FDD for the federation execution to be created.
      * @param federationExecutionName : name of the federation execution
      * @param fomName : fom file name
-
      */
-    public void createFederationExecution(  String federationExecutionName, String fomName)
-            throws CouldNotCreateLogicalTimeFactory,
-            InconsistentFDD,
-            ErrorReadingFDD,
-            CouldNotOpenFDD,
-            ErrorReadingMIM,
-            CouldNotOpenMIM,
-            DesignatorIsHLAstandardMIM,
-            FederationExecutionAlreadyExists,
-            NotConnected,
-            RTIinternalError
+    public void createFederationExecution(String federationExecutionName, String fomName)
+            throws  ErrorReadingFDD,
+                    CouldNotOpenFDD,
+                    FederationExecutionAlreadyExists,
+                    NotConnected,
+                    RTIinternalError
     {
         if(rtiaProcess == null){
             throw new NotConnected("RTIA not connected");
@@ -4052,7 +4046,6 @@ public class CertiRtiAmbassador implements RTIambassador {
     }
 
     private void callFederateAmbassador(CertiMessage message) throws RTIinternalError {
-                System.out.println("Call federate amabassador : " + message.getType().toString());
         try {
             switch (message.getType()) {
                 case SYNCHRONIZATION_POINT_REGISTRATION_SUCCEEDED:
