@@ -94,7 +94,7 @@ public class SendandReceiveValues_NMR {
             try {
                 RTIExecutor.killRTIG();
             } catch (RTIinternalError rtIinternalError) {
-                rtIinternalError.printStackTrace();
+                System.out.println(rtIinternalError.getMessage());
             }
         }
     }
