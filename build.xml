@@ -22,7 +22,7 @@
     </path>
 
 	<!-- Lib definition : Junit -->
-	<property name="lib.junit4.12.dir" value="${lib.dir}/junit" />
+	<property name="lib.junit4.12.dir" value="${lib.dir}/junit4.12" />
 	<path id="junit.classpath">
 		<fileset dir="${lib.junit4.12.dir}">
 			<include name="*.jar" />
@@ -361,79 +361,44 @@ You can get junit.jar at : http://www.junit.org
         <delete file="${dist.dir}/jcerti-patch.txt" />
     </target>
 
-	<target name="init">
-		<mkdir dir="${build.dir}"/>
-	</target>
 
-	<target name="compile-test" depends="init">
-		<mkdir dir="${lib.junit4.12.dir}"/>
-		<javac srcdir="${src.dir}"
-			   destdir="${class.dir}">
-		</javac>
-	</target>
+<!--	TESTTTTTTS -->
 
-	<target name="tests" depends="compile-test" description="Run JUnit tests">
-				<junit printsummary="yes" fork="yes" haltonfailure="no">
-					<formatter type="plain"/>
-					<test name="test.SimpleTypeEncoding_Test"/>
-					<test name="test.ComplexeTypeEncoding_Test"/>
-					<test name="test.TimeTypeInteger_Test"/>
-					<test name="test.TimeTypeFloat_Test"/>
-				</junit>
-	</target>
+<!--		<property name="main.build.dir" value="build/main"/>-->
+<!--		<property name="main.src.dir" value="src/main/java"/>-->
+		<property name="test.build.dir" value="build/test"/>
+		<property name="test.src.dir" value="src/test/java"/>
 
+		<path id="classpath.test">
+			<pathelement location="lib/junit-4.12.jar"/>
+			<pathelement location="lib/hamcrest-core-1.3.jar"/>
+			<pathelement location="${main.build.dir}"/>
+		</path>
 
-	<target name="integration-tests" depends="compile-test" description="Run JUnit integration tests">
-				<junit printsummary="yes" fork="yes" haltonfailure="no">
-					<formatter type="plain"/>
-					<test name="test.IntegrationTests.Connectttt.Connect"/>
-					<test name="test.IntegrationTests.Connect.ConnectTest"/>
-					<test name="test.IntegrationTests.CreateFederation.CreateFederation"/>
-				</junit>
-	</target>
+<!--	lib.dir}/junitRemplacé par la cible 'build' -->
+<!--		<target name="compile">-->
+<!--			<mkdir dir="${main.build.dir}"/>-->
+<!--			<javac srcdir="${main.src.dir}" destdir="${main.build.dir}" includeantruntime="false"/>-->
+<!--		</target>-->
 
-	<target name="tests-report" depends="tests">
-		<junitreport todir="test/report">
-			<fileset dir="test/report">
-				<include name="Test-*.xml"/>
-			</fileset>
-			<report format="frames" todir="src/report/html"/>
-		</junitreport>
-	</target>
-<property name="typeTest.src.dir" value="${home.dir}/test" />
-<property name="typeTest.class.dir" value="${build.dir}/class_Typestest" />
+		<target name="test-compile" depends="build">
+			<mkdir dir="./test/TypesTests/class_test"/>
+			<javac srcdir="./test/TypesTests" destdir="./test/TypesTests/class_test" includeantruntime="false">
+				<classpath refid="classpath.test"/>
+			</javac>
+		</target>
 
-<!-- Essai de compilmation des tests unitaires pour les types -->
+		<target name="testTypes" depends="test-compile">
+			<junit printsummary="on" haltonfailure="yes" fork="true">
+				<classpath>
+					<path refid="classpath.test"/>
+					<pathelement location="./test/TypesTests/class_test"/>
+				</classpath>
+				<formatter type="brief" usefile="false" />
+				<batchtest>
+					<fileset dir="./test/TypesTests" includes="*Test.java" />
+				</batchtest>
+			</junit>
+		</target>
 
-<target name="prepare-typesTests" depends="create-jar, test-clean">
-		<mkdir dir="${typeTest.class.dir}" />
-		<javac srcdir="${typeTest.src.dir}" destdir="${typeTest.class.dir}" includeantruntime="false" target="1.8" source="1.8" deprecation="on" debug="true" debuglevel="lines,vars,source">
-			<include name="**/*.java" />
-			<classpath>
-				<path refid="jcerti.classpath" />
-			</classpath>
-		</javac>
-</target>
-
-<target name="compile-typesTest" depends="init">
-		<mkdir dir="${lib.junit4.12.dir}"/>
-		<javac srcdir="${typeTest.src.dir}"
-			   destdir="${typeTest.class.dir}">
-		</javac>
-</target>
-
-
-<target name="typesTests" depends="compile-typesTest">
-	  <junit>   
-	    <batchtest>
-	       <fileset dir="${typeTest.class.dir}">
-		    <include name="*_Test.class" />
-	       </fileset>
-	    </batchtest>
-	    <formatter type="brief" usefile="false"/>
-	  </junit>
-</target>   
-
-
-	
 </project>

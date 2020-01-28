@@ -97,23 +97,16 @@ public class Sender {
         }
 
         //Join Federation
-        URL[] joinModules = new URL[]{
-                (new File("uav.xml")).toURI().toURL()
-        };
+        String[] joinModules = {"uav.xml"};
         String federateName = "fed-send";
         String federateType = "uav";
         try {
             System.out.println("Sender ------- 3. Join federation");
-//            rtia_send.joinFederationExecution(federateName, federateType, federationExecutionName, joinModules);
-            rtia_send.joinFederationExecution(federateName, federateType, federationExecutionName);
-        } catch (CouldNotCreateLogicalTimeFactory couldNotCreateLogicalTimeFactory) {
-            couldNotCreateLogicalTimeFactory.printStackTrace();
-            return false;
-
+            rtia_send.joinFederationExecution(federateName, federateType, federationExecutionName, joinModules);
+//            rtia_send.joinFederationExecution(federateName, federateType, federationExecutionName);
         } catch (Exception e) {
             e.printStackTrace();
             return false;
-
         }
         mya_send.isCreator = senderIsCreator;
 

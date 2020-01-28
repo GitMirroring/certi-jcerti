@@ -76,15 +76,13 @@ public class Receiver {
         }
 
         System.out.println("Receiver .........3. Join federation");
-        URL[] joinModules = new URL[]{
-                (new File("uav.xml")).toURI().toURL()
-        };
+        String[] joinModules = {"uav.xml"};
         String federateName = "fed-receive";
         String federateType = "uav";
 
         try {
-//            rtia_receive.joinFederationExecution(federateName, federateType, federationExecutionName, joinModules);
-              rtia_receive.joinFederationExecution(federateName, federateType, federationExecutionName);
+            rtia_receive.joinFederationExecution(federateName, federateType, federationExecutionName, joinModules);
+//              rtia_receive.joinFederationExecution(federateName, federateType, federationExecutionName);
 
         } catch (Exception e) {
             e.printStackTrace();

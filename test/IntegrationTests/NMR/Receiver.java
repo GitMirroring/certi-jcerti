@@ -1,6 +1,7 @@
 package IntegrationTests.NMR;
 
 import certi.rti1516e.impl.CertiLogicalTime1516E;
+import certi.rti1516e.impl.CertiRtiAmbassador;
 import hla.rti1516e.*;
 import hla.rti1516e.encoding.ByteWrapper;
 import hla.rti1516e.encoding.HLAASCIIstring;
