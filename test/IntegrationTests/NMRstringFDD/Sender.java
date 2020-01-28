@@ -27,6 +27,7 @@ public class Sender {
     private CertiRtiAmbassador rtia_send;
     private SenderFederateAmbassador mya_send;
     private boolean senderIsCreator;
+    private String fomName = "uav.xml";
 
     //Set times values
     private double updateTimeNMRSender; //Set with parameter expectedTime, to check if the time is correct at test end (in Receiver)
@@ -85,8 +86,8 @@ public class Sender {
         //File fom = new File("uav.xml");
         String federationExecutionName = "testNMR";
         try {
-            System.out.println("Sender ------- 2. Create federation");
-            rtia_send.createFederationExecution(federationExecutionName,  "uav.xml");
+            System.out.println("Sender ------- 2. Create federation- " + federationExecutionName);
+            rtia_send.createFederationExecution(federationExecutionName,  fomName);
             senderIsCreator = true;
         } catch (FederationExecutionAlreadyExists ex ) {
             System.out.println("Sender ------- Can't create federation. It already exists.");
@@ -103,7 +104,8 @@ public class Sender {
         String federateType = "uav";
         try {
             System.out.println("Sender ------- 3. Join federation");
-            rtia_send.joinFederationExecution(federateName, federateType, federationExecutionName, joinModules);
+//            rtia_send.joinFederationExecution(federateName, federateType, federationExecutionName, joinModules);
+            rtia_send.joinFederationExecution(federateType, federationExecutionName);
         } catch (CouldNotCreateLogicalTimeFactory couldNotCreateLogicalTimeFactory) {
             couldNotCreateLogicalTimeFactory.printStackTrace();
             return false;
@@ -118,7 +120,6 @@ public class Sender {
         //Initialize Federate Ambassador
          try {
             System.out.println("Sender ------- 4. Initialize Federate Ambassador");
-            // FIXME: why the update time is the expected time?
             // Because UAV is made with time t = updateTime
            mya_send.initialize(rtia_send, timeStepNMRsender, updateTimeNMRSender, lookaheadSender);
             //mya_send.initialize(rtia_send, timeStep, updateTime, lookAhead);

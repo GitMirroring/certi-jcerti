@@ -24,6 +24,7 @@ public class Receiver {
     private double timeStepNMRreceiver = 20.0;
     private double updateTimeNMRreceiver = 0.2;
     private double lookaheadReceiver = 0.1;
+    private String fomName = "uav.xml";
 
     private static final double BLOCKING_TIME = 0.1;
     private CertiRtiAmbassador rtia_receive;
@@ -58,13 +59,13 @@ public class Receiver {
             return false;
         }
         boolean flagCreator;
-        String federationExecutionName = "testNMR";
+        String federationExecutionName = "testNMR2";
 
-        System.out.println("Receiver .........2. Create federation");
+        System.out.println("Receiver .........2. Create federation - " + federationExecutionName);
         // The first launched federate creates the federation execution
         try {
             //File fom = new File("uav.xml");
-            rtia_receive.createFederationExecution(federationExecutionName, "uav.xml");
+            rtia_receive.createFederationExecution(federationExecutionName, fomName);
             flagCreator = true;
         } catch (FederationExecutionAlreadyExists ex) {
             System.out.println("Receiver .........Can't create federation. It already exists.");
@@ -83,6 +84,8 @@ public class Receiver {
 
         try {
             rtia_receive.joinFederationExecution(federateName, federateType, federationExecutionName, joinModules);
+//              rtia_receive.joinFederationExecution(federateType, federationExecutionName);
+
         } catch (Exception e) {
             e.printStackTrace();
             return false;

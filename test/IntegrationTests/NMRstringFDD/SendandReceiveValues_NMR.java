@@ -1,10 +1,7 @@
 package IntegrationTests.NMRstringFDD;
 
-import IntegrationTests.NMR.Receiver;
 import certi.rti1516e.impl.CertiLogicalTime1516E;
-import certi.rti1516e.impl.RTIExecutor;
 import hla.rti1516e.LogicalTime;
-import hla.rti1516e.exceptions.RTIinternalError;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -33,11 +30,11 @@ public class SendandReceiveValues_NMR {
     @Test
     public void test() {
 
-        try {
-            RTIExecutor.ExecuteRTIG();
-        } catch (RTIinternalError rtIinternalError) {
-            System.out.println(rtIinternalError.getMessage());
-        }
+//        try {
+//            RTIExecutor.ExecuteRTIG();
+//        } catch (RTIinternalError rtIinternalError) {
+//            System.out.println(rtIinternalError.getMessage());
+//        }
 
         try {
             Sender sender = new Sender();
@@ -91,11 +88,11 @@ public class SendandReceiveValues_NMR {
             Assert.fail();
         } finally {
             //Disconnect and destroy federation and RTIG
-            try {
-                RTIExecutor.killRTIG();
-            } catch (RTIinternalError rtIinternalError) {
-                System.out.println(rtIinternalError.getMessage());
-            }
+//            try {
+//                RTIExecutor.killRTIG();
+//            } catch (RTIinternalError rtIinternalError) {
+//                System.out.println(rtIinternalError.getMessage());
+//            }
         }
     }
 
