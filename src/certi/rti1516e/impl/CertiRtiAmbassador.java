@@ -403,6 +403,7 @@ public class CertiRtiAmbassador implements RTIambassador {
      * @param logicalTimeImplementationName : Optional logical time implementation. If not provided, the RTI provided HLAfloat64Time
      * representation of logical time shall be used.
      */
+    @Override
     public void createFederationExecution(  String federationExecutionName,
                                             URL[] fomModules,
                                             String logicalTimeImplementationName)
@@ -556,6 +557,87 @@ public class CertiRtiAmbassador implements RTIambassador {
     }
 
     /**
+     * WARNING : THIS FUNCTION DOESN'T RESPECT HLA1516E
+     * IT WAS MADE AT THE DEMANDE OF ISAE
+     * The Join Federation Execution service shall affiliate the federate with a federation execution. Invocation of
+     * the Join Federation Execution service shall indicate the intention to participate in the specified federation.
+     * The federate name argument shall be unique within a federation execution at any given time. It may,
+     * however, be assigned to a different federate after a restore operation. The RTI shall provide a unique name if
+     * no federate name is provided, and it is the responsibility of the federate to obtain and preserve this unique
+     * name for potential restore operations. The federate type argument shall distinguish federate categories for
+     * federation save-and-restore purposes. The returned joined federate designator shall be unique for the lifetime
+     * of the federation execution as long as a restore is not in progress at any federate.
+     * In addition, the Join Federation Execution service may also be used to provide additional FOM module
+     * designators. The optional set of additional FOM module designators argument identifies the FOM modules
+     * that provide additional FDD. Contents of the FOM modules may duplicate information in the current FDD
+     * of the federation execution, but they shall not conflict with the current FDD.
+     * @param federateName : Optional federate name. If not provided, the RTI shall assign a unique name.
+     * @param federateType : Federate type.
+     * @param federationExecutionName : Federation execution name.
+     * @param additionalFomModules : Optional set of additional FOM module designators.
+     * @return Joined federate designator
+     */
+    public FederateHandle joinFederationExecution(  String federateName,
+                                                    String federateType,
+                                                    String federationExecutionName,
+                                                    String[] additionalFomModules)
+            throws
+            FederationExecutionDoesNotExist,
+            ErrorReadingFDD,
+            CouldNotOpenFDD,
+            SaveInProgress,
+            RestoreInProgress,
+            FederateAlreadyExecutionMember,
+            NotConnected,
+            CallNotAllowedFromWithinCallback,
+            RTIinternalError
+    {
+        if(rtiaProcess == null){
+            throw new NotConnected("RTIA not connected");
+        }
+
+        if (federateName == null || federateName.length() == 0) {
+            throw new RTIinternalError("Incorrect or empty federate name");
+        } //-> ne pas lever d'erreur, lui assigner un nom unique
+        if (federationExecutionName == null || federationExecutionName.length() == 0) {
+            throw new RTIinternalError("Incorrect or empty federation name");
+        }
+
+        JoinFederationExecution1516E_V2 request = new JoinFederationExecution1516E_V2();
+        request.setFederateName(federateName);
+        request.setFederateType(federateType);
+        request.setFederationName(federationExecutionName);
+        request.setAdditionalFomModules(additionalFomModules);
+
+        try {
+            JoinFederationExecution1516E response = (JoinFederationExecution1516E) processRequest(request);
+            return new CertiObjectHandle( (Integer)response.getFederate() );
+        } catch (CouldNotOpenFDD ex) {
+            throw ex;
+        } catch (ErrorReadingFDD ex) {
+            throw ex;
+        } catch (CallNotAllowedFromWithinCallback ex) {
+            throw ex;
+        } catch (FederateAlreadyExecutionMember ex) {
+            throw ex;
+        } catch (FederationExecutionDoesNotExist ex) {
+            throw ex;
+        } catch (SaveInProgress ex) {
+            throw ex;
+        } catch (RestoreInProgress ex) {
+            throw ex;
+        } catch (RTIinternalError ex) {
+            throw ex;
+        } catch (RuntimeException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            LOGGER.log(Level.SEVERE, "Unexpected exception caught", ex);
+            throw new RTIinternalError("Unexpected exception caught.");
+        }
+    }
+
+    /**
+     * WARNING :
      * The Join Federation Execution service shall affiliate the federate with a federation execution. Invocation of
      * the Join Federation Execution service shall indicate the intention to participate in the specified federation.
      * The federate name argument shall be unique within a federation execution at any given time. It may,
@@ -720,7 +802,7 @@ public class CertiRtiAmbassador implements RTIambassador {
     {
         try
         {
-            return joinFederationExecution( federateName, federateType, federationExecutionName, null );
+            return joinFederationExecution( federateName, federateType, federationExecutionName, (URL[]) null );
         }
         catch( CouldNotOpenFDD cnof )
         {

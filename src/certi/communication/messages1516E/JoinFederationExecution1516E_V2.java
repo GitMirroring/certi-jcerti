@@ -30,17 +30,17 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.ArrayList;
 
-public class JoinFederationExecution1516E extends CertiMessage1516E {
+public class JoinFederationExecution1516E_V2 extends CertiMessage1516E {
    private int federate;
    private String federateType;
    private String federationName;
    private String federateName;
-   private ArrayList<URL> additionalFomModules;
+   private ArrayList<String> additionalFomModules;
    private byte rtiVersion = 3;
 
-   public JoinFederationExecution1516E() {
+   public JoinFederationExecution1516E_V2() {
       super(CertiMessageType.JOIN_FEDERATION_EXECUTION_V4);
-      additionalFomModules = new ArrayList<URL>();
+      additionalFomModules = new ArrayList<String>();
    }
 
    @Override
@@ -58,10 +58,8 @@ public class JoinFederationExecution1516E extends CertiMessage1516E {
       messageBuffer.write(this.rtiVersion);
       messageBuffer.write(this.federationName);
       messageBuffer.write(this.additionalFomModules.size());
-      for(URL url : this.additionalFomModules) {
-         String urlString = null;
-         urlString = url.getPath();
-         messageBuffer.write(urlString);
+      for(String s : this.additionalFomModules) {
+         messageBuffer.write(s);
       }
    }
 
@@ -81,23 +79,15 @@ public class JoinFederationExecution1516E extends CertiMessage1516E {
       this.federationName = messageBuffer.readString();
       int additionalFomModulesSize = messageBuffer.readInt();
       for(int i = 0; i < additionalFomModulesSize; i++){
-         String fedId = "file://" + messageBuffer.readString();
-         try {
-            this.additionalFomModules.add(new URI(fedId).toURL());
-         } catch (MalformedURLException e) {
-            e.printStackTrace();
-         } catch (URISyntaxException e) {
-            e.printStackTrace();
-         }
+         this.additionalFomModules.add(messageBuffer.readString());
       }
-
    }
 
    @Override
    public String toString() {
       String result =  (super.toString() + ", federate: " + federate + ", federationName: " + federationName + ", federateName: " + federateName);
-      for(URL url : this.additionalFomModules)
-    	  result +=  url.toString() + ", ";
+      for(String s : this.additionalFomModules)
+    	  result +=  s + ", ";
       return result;
    }
 
@@ -117,8 +107,8 @@ public class JoinFederationExecution1516E extends CertiMessage1516E {
       return federateName;
    }
    
-   public URL[] getAdditionalFomModules() {
-	   return (URL[]) this.additionalFomModules.toArray();
+   public String[] getAdditionalFomModules() {
+	   return (String[]) this.additionalFomModules.toArray();
    }
 
    public void setFederate(int newFederate) {
@@ -138,10 +128,10 @@ public class JoinFederationExecution1516E extends CertiMessage1516E {
 	   this.federateType = federateType;
    }
 
-   public void setAdditionalFomModules(URL[] additionalFomModules) {
+   public void setAdditionalFomModules(String[] additionalFomModules) {
       if(additionalFomModules != null)
-	   for(URL url : additionalFomModules)
-		   this.additionalFomModules.add(url);
+	   for(String s : additionalFomModules)
+		   this.additionalFomModules.add(s);
    }
    
    
