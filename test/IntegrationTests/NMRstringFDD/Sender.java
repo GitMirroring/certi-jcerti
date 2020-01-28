@@ -84,7 +84,7 @@ public class Sender {
 
         //Create Federation
         //File fom = new File("uav.xml");
-        String federationExecutionName = "testNMR";
+        String federationExecutionName = "testNMR2";
         try {
             System.out.println("Sender ------- 2. Create federation- " + federationExecutionName);
             rtia_send.createFederationExecution(federationExecutionName,  fomName);
@@ -105,7 +105,7 @@ public class Sender {
         try {
             System.out.println("Sender ------- 3. Join federation");
 //            rtia_send.joinFederationExecution(federateName, federateType, federationExecutionName, joinModules);
-            rtia_send.joinFederationExecution(federateType, federationExecutionName);
+            rtia_send.joinFederationExecution(federateName, federateType, federationExecutionName);
         } catch (CouldNotCreateLogicalTimeFactory couldNotCreateLogicalTimeFactory) {
             couldNotCreateLogicalTimeFactory.printStackTrace();
             return false;

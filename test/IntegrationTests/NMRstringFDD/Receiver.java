@@ -83,8 +83,8 @@ public class Receiver {
         String federateType = "uav";
 
         try {
-            rtia_receive.joinFederationExecution(federateName, federateType, federationExecutionName, joinModules);
-//              rtia_receive.joinFederationExecution(federateType, federationExecutionName);
+//            rtia_receive.joinFederationExecution(federateName, federateType, federationExecutionName, joinModules);
+              rtia_receive.joinFederationExecution(federateName, federateType, federationExecutionName);
 
         } catch (Exception e) {
             e.printStackTrace();
