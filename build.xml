@@ -195,6 +195,30 @@ JAR List :
 			<arg value="${lookahead}"/>
 		</java>
 	</target>
+
+	<target name="UAVSend1516eString-run" depends="prepare-test" description="o run the jcerti UAV Send 1516e example">
+		<java classname="certi1516e.UavSendString" fork="true" dir="${test.work.dir}">
+			<classpath refid="jcerti.classpath" />
+			<classpath refid="jcerti.test.classpath" />
+			<arg value="${jcerti.opt}" />
+			<arg value="1" />
+			<arg value="${timeStep}"/>
+			<arg value="${updateTime}"/>
+			<arg value="${lookahead}"/>
+		</java>
+	</target>
+
+	<target name="UAVReceive1516eString-run" depends="prepare-test" description="o run the jcerti UAV Receive 1516e example">
+		<java classname="certi1516e.UavReceiveString" fork="true" dir="${test.work.dir}">
+			<classpath refid="jcerti.classpath" />
+			<classpath refid="jcerti.test.classpath" />
+			<arg value="${jcerti.opt}" />
+			<arg value="1" />
+			<arg value="${timeStep}"/>
+			<arg value="${updateTime}"/>
+			<arg value="${lookahead}"/>
+		</java>
+	</target>
  
  <target name="oneTAR-run" depends="prepare-test" description="Creates the federation and advances its time using TAR">
      <java classname="certi1516e.OneFederateTAR" fork="true" dir="${test.work.dir}">
@@ -362,24 +386,14 @@ You can get junit.jar at : http://www.junit.org
     </target>
 
 
-<!--	TESTTTTTTS -->
-
-<!--		<property name="main.build.dir" value="build/main"/>-->
-<!--		<property name="main.src.dir" value="src/main/java"/>-->
+<!--	Integration test-->
 		<property name="test.build.dir" value="build/test"/>
 		<property name="test.src.dir" value="src/test/java"/>
 
 		<path id="classpath.test">
 			<pathelement location="lib/junit-4.12.jar"/>
 			<pathelement location="lib/hamcrest-core-1.3.jar"/>
-			<pathelement location="${main.build.dir}"/>
 		</path>
-
-<!--	lib.dir}/junitRemplacé par la cible 'build' -->
-<!--		<target name="compile">-->
-<!--			<mkdir dir="${main.build.dir}"/>-->
-<!--			<javac srcdir="${main.src.dir}" destdir="${main.build.dir}" includeantruntime="false"/>-->
-<!--		</target>-->
 
 		<target name="test-compile" depends="build">
 			<mkdir dir="./test/TypesTests/class_test"/>
