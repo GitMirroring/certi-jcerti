@@ -60,7 +60,8 @@ import java.util.logging.Logger;
 public class OneFederateTARrtig {
 
     private final static Logger LOGGER = Logger.getLogger(OneFederateTARrtig.class.getName());
-    
+    RTIExecutor rtiExecutor;
+
     /** The sync point all federates will sync up on before starting */
     public static final String READY_TO_RUN = "ReadyToRun";
     
@@ -202,7 +203,7 @@ public class OneFederateTARrtig {
                     + "launched by this federate.");
             try{
                 rtia.disconnect();
-                RTIExecutor.killRTIG();
+                rtiExecutor.killRTIG();
             } catch (Exception e){
                 e.printStackTrace();
             }
@@ -258,8 +259,9 @@ public class OneFederateTARrtig {
      * Lauch the RTIG
      */
    public void executeRTIG() {
+       rtiExecutor = new RTIExecutor();
         try {
-            RTIExecutor.ExecuteRTIG();
+            rtiExecutor.executeRTIG();
             //FIXME: print a message when there is a rtig running.
         } catch (Exception e){
             e.printStackTrace();
