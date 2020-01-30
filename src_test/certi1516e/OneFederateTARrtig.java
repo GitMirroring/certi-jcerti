@@ -3,6 +3,7 @@ package certi1516e;
 import certi.rti1516e.impl.CertiLogicalTime1516E;
 import certi.rti1516e.impl.CertiLogicalTimeInterval1516E;
 import certi.rti1516e.impl.RTIExecutor;
+import certi.rti1516e.impl.CertiRtiAmbassador;
 import hla.rti1516e.*;
 import hla.rti1516e.encoding.ByteWrapper;
 import hla.rti1516e.encoding.HLAASCIIstring;
@@ -28,8 +29,8 @@ import java.util.logging.Logger;
  * This class implements a HLA time-stepped federate named 'fedTAR'. A time-step
  * federate uses the service Time Advance Request (TAR) for advancing its time.
  * This federate only advances its time up to the stopTime and terminate. It 
- * launches the rtig, creates and joins a federation called TimeAdvanceTAR, and
- * kill the rtig process (if launched by this federate). It is based . 
+ * launches the rtig (if it is not running), creates and joins a federation called TimeAdvanceTAR, and
+ * kill the rtig process (if launched by this federate). The FOM file is a string. 
  * </p><p>The synchronization point 'InitSync' is registered by the first launched
  * federate. The user must press 'Enter', and 'fedTAR' sends 
  * synchronizationPointAchieved() and the RTI provides immediately the callback
@@ -81,36 +82,38 @@ public class OneFederateTARrtig {
         String fomName = "uav.xml";
         
         LOGGER.info("        OneFederateTARrtig");
-        checkRTIG();
+        //checkRTIG();
         LOGGER.info("     0. Launches the RTI");
-        executeRTIG(); checkRTIG();
+        executeRTIG(); //checkRTIG();
         LOGGER.info("     1. Get a link to the RTI");
         
         RtiFactory factory = (RtiFactory) RtiFactoryFactory.getRtiFactory();
-        RTIambassador rtia = factory.getRtiAmbassador();
+        //RTIambassador rtia = factory.getRtiAmbassador(); using toURI.toURL
+        CertiRtiAmbassador rtia = (CertiRtiAmbassador) factory.getRtiAmbassador();
         MyFederateAmbassador mya = new MyFederateAmbassador();
         rtia.connect(mya, CallbackModel.HLA_IMMEDIATE);
    
         System.out.println();
         LOGGER.info("     2. Federate " + federateName + " creates federation "+ federationExecutionName+ " - nofail");
         // The first launched federate creates the federation execution
-        File fom = new File(fomName);
+        //File fom = new File(fomName);
+       
         try {
-            rtia.createFederationExecution(federationExecutionName,  fom.toURI().toURL());
+           // rtia.createFederationExecution(federationExecutionName,  fom.toURI().toURL());
+            rtia.createFederationExecution(federationExecutionName, fomName);
             flagCreator = true;
         } catch (FederationExecutionAlreadyExists ex) {
             LOGGER.warning("Can't create federation. It already exists.");
             flagCreator = false;
-        } catch( MalformedURLException url )
-        {
-            throw new MalformedURLException();
-        }
+        } 
 
         System.out.println();
         LOGGER.info("     3. Federate " + federateName + " join federation " + federationExecutionName);
-        URL[] joinModules = new URL[]{
-                fom.toURI().toURL()
-            };       
+//        URL[] joinModules = new URL[]{
+//                fom.toURI().toURL()
+//            };       
+//        rtia.joinFederationExecution(federateName, federateType, federationExecutionName, joinModules);
+        String[] joinModules = {"uav.xml"};
         rtia.joinFederationExecution(federateName, federateType, federationExecutionName, joinModules);
         mya.isCreator = flagCreator; //
         System.out.println();
@@ -204,7 +207,7 @@ public class OneFederateTARrtig {
                 e.printStackTrace();
             }
         }
-        checkRTIG();
+        //checkRTIG();
     }
 
     public static void main(String[] args) throws Exception {
@@ -221,6 +224,8 @@ public class OneFederateTARrtig {
 
     /**
      * Check if there is a rtig running
+     * FIXME: this is a bad way of checking if the rtig is running. Must be replaced by the one
+     * in RTIExecutor, using /bin/bash (instead of /bin/sh (problem with Debian)).
      * @return 
      */
    public  void checkRTIG() {
