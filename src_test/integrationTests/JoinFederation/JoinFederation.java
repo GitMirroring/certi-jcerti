@@ -4,6 +4,7 @@ import certi.rti1516e.impl.CertiRtiAmbassador;
 import certi.rti1516e.impl.RTIExecutor;
 import certi1516e.UavSend;
 import hla.rti1516e.*;
+import hla.rti1516e.exceptions.ConnectionFailed;
 import hla.rti1516e.exceptions.FederateAlreadyExecutionMember;
 import hla.rti1516e.exceptions.FederationExecutionDoesNotExist;
 import hla.rti1516e.exceptions.NotConnected;
@@ -98,11 +99,14 @@ public class JoinFederation {
     /**
      *  Connect this federate to the rtig
      */
-    public void connection() {
+    public void connection() throws ConnectionFailed {
         try {
             rtia.connect(mya, CallbackModel.HLA_IMMEDIATE);
-        } catch (Exception e){
-            e.printStackTrace();
+        } catch(Exception e){
+            if(!RTIExecutor.checkLocalHost())
+                throw new ConnectionFailed("Connection to the RTIG failed. You are trying to connect to a RTIG of an other machine, but no RTIG was found.");
+            else
+                throw new ConnectionFailed("Connection to the RTIG failed. There is probably no RTIG running.");
         }
     }
 

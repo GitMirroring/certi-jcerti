@@ -2,6 +2,7 @@ package integrationTests.TAR;
 
 import certi.rti1516e.impl.CertiLogicalTime1516E;
 import certi.rti1516e.impl.CertiRtiAmbassador;
+import certi.rti1516e.impl.RTIExecutor;
 import hla.rti1516e.*;
 import hla.rti1516e.encoding.ByteWrapper;
 import hla.rti1516e.encoding.HLAASCIIstring;
@@ -49,10 +50,14 @@ public class Receiver {
         }
 
         mya_receive = new ReceiverFederateAmbassador();
+
         try {
             rtia_receive.connect(mya_receive, CallbackModel.HLA_IMMEDIATE);
-        } catch (Exception e){
-            e.printStackTrace();
+        } catch(Exception e){
+            if(!RTIExecutor.checkLocalHost())
+                SendandReceiveValues_TAR.LOGGER.severe("Connection to the RTIG failed. You are trying to connect to a RTIG of an other machine, but no RTIG was found.");
+            else
+                SendandReceiveValues_TAR.LOGGER.severe("Connection to the RTIG failed. There is probably no RTIG running.");
             return false;
         }
         boolean flagCreator;

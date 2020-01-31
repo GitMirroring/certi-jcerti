@@ -221,8 +221,8 @@ public class SenderFederateAmbassador extends NullFederateAmbassador {
         public void discoverObjectInstance(ObjectInstanceHandle theObject, ObjectClassHandle theObjectClass,
                                            String objectName) throws FederateInternalError {
             SendandReceiveValues_TAR.LOGGER.info("Discover Object Instance : "
-                    + "Object = " + theObject.toString()
-                    + ", Object class = " + theObjectClass.toString()
+                    + "Object = " + theObject.hashCode()
+                    + ", Object class = " + theObjectClass.hashCode()
                     + ", Object name = " + objectName );
         }
 

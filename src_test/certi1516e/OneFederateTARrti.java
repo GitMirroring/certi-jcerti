@@ -2,23 +2,15 @@ package certi1516e;
 
 import certi.rti1516e.impl.CertiLogicalTime1516E;
 import certi.rti1516e.impl.CertiLogicalTimeInterval1516E;
-import certi.rti1516e.impl.RTIExecutor;
 import certi.rti1516e.impl.CertiRtiAmbassador;
+import certi.rti1516e.impl.RTIExecutor;
 import hla.rti1516e.*;
 import hla.rti1516e.encoding.ByteWrapper;
 import hla.rti1516e.encoding.HLAASCIIstring;
-import hla.rti1516e.encoding.HLAfloat32BE;
 import hla.rti1516e.exceptions.*;
-import hla.rti1516e.impl.CertiAttributeHandleSet;
-import hla.rti1516e.jlc.BasicHLAfloat32BEImpl;
 import hla.rti1516e.jlc.HLAASCIIstringImpl;
 import hla.rti1516e.jlc.NullFederateAmbassador;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.net.MalformedURLException;
-import java.net.URL;
 import java.util.logging.Logger;
 
 ///////////////////////////////
@@ -57,20 +49,20 @@ import java.util.logging.Logger;
  *  @author J. Cardoso (based on JCERTI federate UavSend.java).
  */
 
-public class OneFederateTARrtig {
+public class OneFederateTARrti {
 
-    private final static Logger LOGGER = Logger.getLogger(OneFederateTARrtig.class.getName());
+    private final static Logger LOGGER = Logger.getLogger(OneFederateTARrti.class.getName());
     RTIExecutor rtiExecutor;
 
     /** The sync point all federates will sync up on before starting */
     public static final String READY_TO_RUN = "ReadyToRun";
-    
+
     //The federate advances until logical time is smaller than 'stopTime'
-    private static final double stopTime = 30.0; 
-    
+    private static final double stopTime = 30.0;
+
     // EvokeCallback waits until BLOCKING_TIME for delivering a callback (if any).
     private static double BLOCKING_TIME = 0.1;
-    
+
     /**
      * Run a federate since its creation to its destruction
      */
@@ -81,38 +73,45 @@ public class OneFederateTARrtig {
         String federateName = "fedTARrtig";
         String federateType = "whatIsFedType"; // FIXME: What is the goal of this parameter?
         String fomName = "uav.xml";
-        
+
         LOGGER.info("        OneFederateTARrtig");
-        //checkRTIG();
         LOGGER.info("     0. Launches the RTI");
-        executeRTIG(); //checkRTIG();
+        executeRTIG();
+
         LOGGER.info("     1. Get a link to the RTI");
-        
-        RtiFactory factory = (RtiFactory) RtiFactoryFactory.getRtiFactory();
+        RtiFactory factory =  RtiFactoryFactory.getRtiFactory();
         //RTIambassador rtia = factory.getRtiAmbassador(); using toURI.toURL
-        CertiRtiAmbassador rtia = (CertiRtiAmbassador) factory.getRtiAmbassador();
+        CertiRtiAmbassador rtia = (CertiRtiAmbassador) factory.getRtiAmbassador(); //It can be done like this all the time, also when we use URL
         MyFederateAmbassador mya = new MyFederateAmbassador();
-        rtia.connect(mya, CallbackModel.HLA_IMMEDIATE);
-   
+
+        try {
+            rtia.connect(mya, CallbackModel.HLA_IMMEDIATE);
+        } catch(Exception e){
+            if(!RTIExecutor.checkLocalHost())
+                throw new ConnectionFailed("Connection to the RTIG failed. You are trying to connect to a RTIG of an other machine, but no RTIG was found.");
+            else
+                throw new ConnectionFailed("Connection to the RTIG failed. There is probably no RTIG running.");
+        }
+
         System.out.println();
         LOGGER.info("     2. Federate " + federateName + " creates federation "+ federationExecutionName+ " - nofail");
         // The first launched federate creates the federation execution
         //File fom = new File(fomName);
-       
+
         try {
-           // rtia.createFederationExecution(federationExecutionName,  fom.toURI().toURL());
+            // rtia.createFederationExecution(federationExecutionName,  fom.toURI().toURL());
             rtia.createFederationExecution(federationExecutionName, fomName);
             flagCreator = true;
         } catch (FederationExecutionAlreadyExists ex) {
             LOGGER.warning("Can't create federation. It already exists.");
             flagCreator = false;
-        } 
+        }
 
         System.out.println();
         LOGGER.info("     3. Federate " + federateName + " join federation " + federationExecutionName);
 //        URL[] joinModules = new URL[]{
 //                fom.toURI().toURL()
-//            };       
+//            };
 //        rtia.joinFederationExecution(federateName, federateType, federationExecutionName, joinModules);
         String[] joinModules = {"uav.xml"};
         rtia.joinFederationExecution(federateName, federateType, federationExecutionName, joinModules);
@@ -149,17 +148,17 @@ public class OneFederateTARrtig {
         // Informs the RTIG it is aware of the synchronization point "synchronizationPointName"
         rtia.synchronizationPointAchieved(mya.synchronizationPointName);
 
-        // Wait the callback federationSynchronized() 
-        while (((MyFederateAmbassador) mya).inPause)
+        // Wait the callback federationSynchronized()
+        while (mya.inPause)
         {
             rtia.evokeCallback(BLOCKING_TIME);
         }
 
-        System.out.println();        
+        System.out.println();
         LOGGER.info("     6 TAR Loop");
         //int i = 10;  while (i-- > 0) { // Loop with number of TARs instead of stopTime
         while (((CertiLogicalTime1516E) mya.timeAdvance).getTime() < stopTime) {//i++;
- 
+
             // The federate ask to advance to (current logical time + timeStep)
             LOGGER.info("     6.1 TAR with time = " + ((CertiLogicalTime1516E)mya.timeAdvance).getTime());
             rtia.timeAdvanceRequest(mya.timeAdvance);
@@ -178,7 +177,7 @@ public class OneFederateTARrtig {
 
         LOGGER.info("     7 Resign federation execution");
         rtia.resignFederationExecution( ResignAction.DELETE_OBJECTS );
-        
+
         LOGGER.info("     8 Destroy federation execution - nofail");
         // Uses a loop for destroying the federation.
         boolean federationIsActive = true;
@@ -208,72 +207,35 @@ public class OneFederateTARrtig {
                 e.printStackTrace();
             }
         }
-        //checkRTIG();
+
     }
+
+    /**
+     * Lauch the RTIG
+     */
+    public void executeRTIG() {
+        rtiExecutor = new RTIExecutor();
+        try {
+            rtiExecutor.executeRTIG();
+        } catch (Exception e){
+            e.printStackTrace();
+        }
+    }
+
 
     public static void main(String[] args) throws Exception {
         try {
             double timeStepArg = Double.valueOf(args[2]);
             double updateTimeArg = Double.valueOf(args[3]);
             double lookahead = Double.valueOf(args[4]);
-            new OneFederateTARrtig().runFederate(timeStepArg, updateTimeArg, lookahead);
-        } catch(NumberFormatException exception) {
+            new OneFederateTARrti().runFederate(timeStepArg, updateTimeArg, lookahead);
+        } catch(NumberFormatException | ArrayIndexOutOfBoundsException exception) {
             // Default values
-            new OneFederateTARrtig().runFederate(10.0, 0.2, 0.1);
+            new OneFederateTARrti().runFederate(10.0, 0.2, 0.1);
         }
     }
 
-    /**
-     * Check if there is a rtig running
-     * FIXME: this is a bad way of checking if the rtig is running. Must be replaced by the one
-     * in RTIExecutor, using /bin/bash (instead of /bin/sh (problem with Debian)).
-     * @return 
-     */
-   public  void checkRTIG() {
-        System.out.flush();
-        BufferedReader reader = null;
-        // Execute "ps -ax" then check if there is a "rtig" process running
-        File monFile = new File("psOutput.txt");
-        ProcessBuilder ps = new ProcessBuilder("ps","-ax").redirectOutput(monFile);
-        try {
-            Process process = ps.start();
-        int result = process.waitFor();
-        int nbFound;// = 0;
-        //BufferedReader reader = new BufferedReader(new FileReader(monFile));
-        reader = new BufferedReader(new FileReader(monFile));
-         
-            String line; nbFound=0;
-            while ((line = reader.readLine()) != null)  {
-                if (line.contains(" rtig"))
-                    nbFound ++;
-            } 
-            if (nbFound > 0)
-                System.out.println("---- " + nbFound + " rtig processes found");
-            else System.out.println("===== No rtig processes found");
-        } catch (Exception ex) {
-            System.err.println("Exception " + ex);
-        } //finally { reader.close();  }
-   } 
 
-    /**
-     * Lauch the RTIG
-     */
-   public void executeRTIG() {
-       rtiExecutor = new RTIExecutor();
-        try {
-            rtiExecutor.executeRTIG();
-            //FIXME: print a message when there is a rtig running.
-        } catch (Exception e){
-            e.printStackTrace();
-        }
-   }
-   
-
-    /**
-     * Implementation of a FederateAmbassador
-     */
-
-    
     public class MyFederateAmbassador extends NullFederateAmbassador {
         public boolean isCreator;
         public LogicalTime localHlaTime;
@@ -332,7 +294,7 @@ public class OneFederateTARrtig {
                 asynchronousDeliveryAlreadyEnabled.printStackTrace();
             }
 
-             LOGGER.info("     4.5. Set time management configuration (Regulator with lookahed and Constrained)");
+            LOGGER.info("     4.5. Set time management configuration (Regulator with lookahed and Constrained)");
 
             localHlaTime = new CertiLogicalTime1516E(0.0);
             lookahead = new CertiLogicalTimeInterval1516E(lookaheadArg);
@@ -340,7 +302,7 @@ public class OneFederateTARrtig {
             updateTime1 = updateTimeArg;
             timeStep = new CertiLogicalTime1516E(timeStepArg);
             updateTime = new CertiLogicalTime1516E(updateTimeArg);
-            // The time is advanced by adding localHlaTime + timeStep; starts with (0.0+timeStepArg)            
+            // The time is advanced by adding localHlaTime + timeStep; starts with (0.0+timeStepArg)
             timeAdvance = new CertiLogicalTime1516E(((CertiLogicalTime1516E) timeStep).getTime());
             timeAdvanceGranted = false;
 
@@ -461,9 +423,9 @@ public class OneFederateTARrtig {
         public void discoverObjectInstance(ObjectInstanceHandle theObject, ObjectClassHandle theObjectClass,
                                            String objectName) throws FederateInternalError {
             LOGGER.info("Discover Object Instance : "
-                        + "Object = " + theObject.toString()
-                        + ", Object class = " + theObjectClass.toString()
-                        + ", Object name = " + objectName );
+                    + "Object = " + theObject.hashCode()
+                    + ", Object class = " + theObjectClass.hashCode()
+                    + ", Object name = " + objectName );
         }
 
         /**
@@ -539,6 +501,3 @@ public class OneFederateTARrtig {
         }
     }
 }
-
-
-   

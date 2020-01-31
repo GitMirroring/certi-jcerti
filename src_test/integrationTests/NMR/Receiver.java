@@ -2,6 +2,7 @@ package integrationTests.NMR;
 
 import certi.rti1516e.impl.CertiLogicalTime1516E;
 import certi.rti1516e.impl.CertiRtiAmbassador;
+import certi.rti1516e.impl.RTIExecutor;
 import hla.rti1516e.*;
 import hla.rti1516e.encoding.ByteWrapper;
 import hla.rti1516e.encoding.HLAASCIIstring;
@@ -34,7 +35,7 @@ public class Receiver {
      * @return true if everything work fine and received time/values match, false if not. This result is used to defined test result
      */
     public boolean receive(float expectedFloat, String expectedString, LogicalTime expectedTime)
-            throws InterruptedException, RTIinternalError, CallNotAllowedFromWithinCallback {
+            throws InterruptedException, RTIinternalError, CallNotAllowedFromWithinCallback, ConnectionFailed {
 
         SendandReceiveValues_NMR.LOGGER.info("Receiver .........UAV-RECEIVE");
         SendandReceiveValues_NMR.LOGGER.info("Receiver .........1. Get a link to the RTI");
@@ -48,12 +49,17 @@ public class Receiver {
         }
 
         mya_receive = new ReceiverFederateAmbassador();
+
         try {
             rtia_receive.connect(mya_receive, CallbackModel.HLA_IMMEDIATE);
-        } catch (Exception e){
-            e.printStackTrace();
+        } catch(Exception e){
+            if(!RTIExecutor.checkLocalHost())
+                SendandReceiveValues_NMR.LOGGER.severe("Connection to the RTIG failed. You are trying to connect to a RTIG of an other machine, but no RTIG was found.");
+            else
+                SendandReceiveValues_NMR.LOGGER.severe("Connection to the RTIG failed. There is probably no RTIG running.");
             return false;
         }
+
         boolean flagCreator;
         String federationExecutionName = "testNMR2";
 

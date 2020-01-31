@@ -2,6 +2,7 @@ package integrationTests.NMR;
 
 import certi.rti1516e.impl.CertiLogicalTime1516E;
 import certi.rti1516e.impl.CertiRtiAmbassador;
+import certi.rti1516e.impl.RTIExecutor;
 import hla.rti1516e.*;
 import hla.rti1516e.encoding.ByteWrapper;
 import hla.rti1516e.encoding.HLAASCIIstring;
@@ -66,15 +67,15 @@ public class Sender {
         mya_send = new SenderFederateAmbassador();
 
         //Connect to the RTIG
+        SendandReceiveValues_NMR.LOGGER.info("Sender ------- 1. Get a link to the RTI");
         try {
-            SendandReceiveValues_NMR.LOGGER.info("Sender ------- 1. Get a link to the RTI");
             rtia_send.connect(mya_send, CallbackModel.HLA_IMMEDIATE);
-
-        } catch (Exception e) {
-            SendandReceiveValues_NMR.LOGGER.info("Error in the connexion to the RTI");
-            e.printStackTrace();
+        } catch(Exception e){
+            if(!RTIExecutor.checkLocalHost())
+                SendandReceiveValues_NMR.LOGGER.severe("Connection to the RTIG failed. You are trying to connect to a RTIG of an other machine, but no RTIG was found.");
+            else
+                SendandReceiveValues_NMR.LOGGER.severe("Connection to the RTIG failed. There is probably no RTIG running.");
             return false;
-
         }
 
         //Create Federation

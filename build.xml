@@ -7,6 +7,7 @@
     <property name="javadoc.dir" value="${dist.dir}/javadoc" />
     <property name="class.dir"   value="${build.dir}/class" />
     <property name="jar.dir"     value="${build.dir}/jar" />
+	<property name="jar.jcerti" value="${jar.dir}/jcerti.jar" />
 
     <!-- Properties for patch generation through ant rule -->
     <property name="jcerti.tree.ref" value="USE_CVS" />
@@ -154,7 +155,7 @@ JAR List :
     <!-- Test Federate launchers-->
     <property name="jcerti.opt" value=""/>
 
-	<target name="ExecuteRTIG" depends="prepare-test" description="run Connect test">
+	<target name="ExecuteRTIG" depends="prepare-test" description="run Execute RTIG test">
 		<java classname="integrationTests.ExecuteRTIG.ExecuteRTIGTest" fork="true" dir="${test.work.dir}">
 			<classpath refid="jcerti.classpath" />
 			<classpath refid="jcerti.test.classpath" />
@@ -181,7 +182,7 @@ JAR List :
 		</java>
 	</target>
 
-	<target name="JoinFederation" depends="prepare-test" description="run Connect test">
+	<target name="JoinFederation" depends="prepare-test" description="run Join Federation test">
 		<java classname="integrationTests.JoinFederation.JoinFederation" fork="true" dir="${test.work.dir}">
 			<classpath refid="jcerti.classpath" />
 			<classpath refid="jcerti.test.classpath" />
@@ -199,7 +200,7 @@ JAR List :
 		</java>
 	</target>
 
-	<target name="DestroyFederation" depends="prepare-test" description="run Connect test">
+	<target name="DestroyFederation" depends="prepare-test" description="run Destroy Federation test">
 		<java classname="integrationTests.DestroyFederation.DestroyFederation" fork="true" dir="${test.work.dir}">
 			<classpath refid="jcerti.classpath" />
 			<classpath refid="jcerti.test.classpath" />
@@ -208,7 +209,7 @@ JAR List :
 		</java>
 	</target>
 
-	<target name="TAR" depends="prepare-test" description="run Connect test">
+	<target name="TAR" depends="prepare-test" description="run TAR test">
 		<java classname="integrationTests.TAR.SendandReceiveValues_TAR" fork="true" dir="${test.work.dir}">
 			<classpath refid="jcerti.classpath" />
 			<classpath refid="jcerti.test.classpath" />
@@ -217,12 +218,35 @@ JAR List :
 		</java>
 	</target>
 
-	<target name="NMR" depends="prepare-test" description="run Connect test">
+	<target name="NMR" depends="prepare-test" description="run NMR test">
 		<java classname="integrationTests.NMR.SendandReceiveValues_NMR" fork="true" dir="${test.work.dir}">
 			<classpath refid="jcerti.classpath" />
 			<classpath refid="jcerti.test.classpath" />
 			<arg value="${jcerti.opt}" />
 			<arg value="1" />
+
+		</java>
+	</target>
+
+	<target name="oneTAR_RTI-run" depends="prepare-test" description="Launches the rtig, advances its time and kill the rtig.">
+		<java classname="certi1516e.OneFederateTARrti" fork="true" dir="${test.work.dir}">
+			<classpath refid="jcerti.classpath" />
+			<classpath refid="jcerti.test.classpath" />
+			<arg value="${jcerti.opt}" />
+			<arg value="1" />
+		</java>
+	</target>
+
+
+	<target name="oneTAR-run" depends="prepare-test" description="reates the federation and advances its time using TAR">
+		<java classname="certi1516e.OneFederateTAR" fork="true" dir="${test.work.dir}">
+			<classpath refid="jcerti.classpath" />
+			<classpath refid="jcerti.test.classpath" />
+			<arg value="${jcerti.opt}" />
+			<arg value="1" />
+			<arg value="${timeStep}"/>
+			<arg value="${updateTime}"/>
+			<arg value="${lookahead}"/>
 		</java>
 	</target>
 
@@ -291,43 +315,6 @@ JAR List :
 			<arg value="${lookahead}"/>
 		</java>
 	</target>
- 
- <target name="oneTAR-run" depends="prepare-test" description="Creates the federation and advances its time using TAR">
-     <java classname="certi1516e.OneFederateTAR" fork="true" dir="${test.work.dir}">
-         <classpath refid="jcerti.classpath" />
-         <classpath refid="jcerti.test.classpath" />
-         <arg value="${jcerti.opt}" />
-         <arg value="1" />
-         <arg value="${timeStep}"/>
-         <arg value="${updateTime}"/>
-         <arg value="${lookahead}"/>
-     </java>
- </target>
- 
- <target name="oneTARrtig-run" depends="prepare-test" description="Launches the rtig, advances its time and kill the rtig.">
-     <java classname="certi1516e.OneFederateTARrtig" fork="true" dir="${test.work.dir}">
-         <classpath refid="jcerti.classpath" />
-         <classpath refid="jcerti.test.classpath" />
-         <arg value="${jcerti.opt}" />
-         <arg value="1" />
-         <arg value="${timeStep}"/>
-         <arg value="${updateTime}"/>
-         <arg value="${lookahead}"/>
-     </java>
- </target>
- 
- <!-- This federate has a problem: Incorrect or empty suncrhonization point label
-  <target name="oneTARrtig1-run" depends="prepare-test" description="o run the jcerti UAV Receive example">
-        <java classname="certi1516e.integrationModels.OneFederateTARrunRTIG" fork="true" dir="${test.work.dir}">
-            <classpath refid="jcerti.classpath" />
-            <classpath refid="jcerti.test.classpath" />
-            <arg value="${jcerti.opt}" />
-            <arg value="1" />
-            <arg value="${timeStep}"/>
-            <arg value="${updateTime}"/>
-            <arg value="${lookahead}"/>
-        </java>
-    </target>  -->
     
     <target name="MinEvokeMCUAVSend1516e-run" depends="prepare-test" description="o run the jcerti UAV Send example with EvokeMultipleCallbacks">
         <java classname="certi1516e.UavSendEvokeMCmin" fork="true" dir="${test.work.dir}">
