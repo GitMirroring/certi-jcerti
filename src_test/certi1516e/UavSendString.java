@@ -3,6 +3,7 @@ package certi1516e;
 import certi.rti1516e.impl.CertiLogicalTime1516E;
 import certi.rti1516e.impl.CertiLogicalTimeInterval1516E;
 import certi.rti1516e.impl.CertiRtiAmbassador;
+import certi.rti1516e.impl.RTIExecutor;
 import hla.rti1516e.*;
 import hla.rti1516e.encoding.ByteWrapper;
 import hla.rti1516e.encoding.HLAASCIIstring;
@@ -18,15 +19,16 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.logging.Logger;
 
-//////////////
-// UAV-SEND //
-//////////////
+/////////////////////
+// UAV-SEND-String //
+/////////////////////
 
 /**
  * This class implements a HLA federate. It is based on the JCERTI demo 
  * compliant to HLA 1.3. It extends that class for be compliant with HLA 
- * 1516-2010 Extended (HLA 1516e), and introduces some parameters. It creates
- * (if launched first) and joins a federation called federationExecutionName, 
+ * 1516-2010 Extended (HLA 1516e), and introduces some parameters. It 
+ * launches the RTIG and creates a federation called federationExecutionName
+ * (if launched first), then joins this federation, 
  * advances its logical time with other federates and updates attributes of an
  * instance of a class.
  * </p><p>The synchronization point 'InitSync' is registered by the first launched
@@ -36,7 +38,7 @@ import java.util.logging.Logger;
  * federationSynchronized() for both federates.
  * </p><p>
  * This federate is called by the following command line, e.g.:
- * ant -DtimeStep=20 -DupdateTime=5 -Dlookahead=1 UAVSend1516e-run
+ * ant -DtimeStep=20 -DupdateTime=5 -Dlookahead=1 UAVSend1516eString-run
  * <ul>
  * <li> lookahead: according to HLA, the federate promises it will not send any
  * message in the interval (h, h+lookahead), where 'h' is the current logical time.
@@ -53,13 +55,14 @@ import java.util.logging.Logger;
  *  stepped federates. If TAR is being used, the time returned always equals 
  *  the asked time h'.
  */
-//Execute the RTIG, create and join a federation and send various values
-//FIXME: this class does not execute the RTIG: the RTIG must be launched by the first
-//launched federate
 
 public class UavSendString {
 
     private final static Logger LOGGER = Logger.getLogger(UavSendString.class.getName());
+    
+    // If it is the first launched federate it launches the RTIG, otherwise it connects to
+    // the running one (according to $CERTI_HOST).
+    RTIExecutor rtiExecutor;
     
     /** The sync point all federates will sync up on before starting */
     public static final String READY_TO_RUN = "ReadyToRun";
@@ -75,17 +78,35 @@ public class UavSendString {
      */
     public void runFederate(double timeStepArg, double uptdateTimeArg, double lookaheadArg) throws Exception {
 
-        LOGGER.info("        UAV-SEND");
+        LOGGER.info("        UAV-SENDString");
+        
+        LOGGER.info("     0. Launches the RTI if no one is running and CERTI_HOST=localhost");
+        executeRTIG();
+        
         LOGGER.info("     1. Get a link to the RTI");
         
-        RtiFactory factory = (RtiFactory) RtiFactoryFactory.getRtiFactory();
+        RtiFactory factory =  RtiFactoryFactory.getRtiFactory();
         CertiRtiAmbassador rtia = (CertiRtiAmbassador) factory.getRtiAmbassador();
         MyFederateAmbassador mya = new MyFederateAmbassador();
-        rtia.connect(mya, CallbackModel.HLA_IMMEDIATE);
+        
+        try {
+            rtia.connect(mya, CallbackModel.HLA_IMMEDIATE);
+        } catch(Exception e){
+            if(!(RTIExecutor.checkLocalHost()))
+                throw new ConnectionFailed("Connection to the RTIG failed. You are trying to connect to a RTIG on a remote machine, but no RTIG was found.");
+            else
+                throw new ConnectionFailed("Connection to the RTIG failed. There is probably no RTIG running.");
+        }
+    
         boolean flagCreator;
         String federationExecutionName = "uav";
+        String[] joinModules = {"uav.xml"};
+        String federateName = "uav-send";
+        String federateType = "uav";
+        
         System.out.println();
-        LOGGER.info("     2. Create federation - nofail");
+        LOGGER.info("     2. Federate " + federateName + " creates federation "+ federationExecutionName+ " - nofail");
+        
         // The first launched federate creates the federation execution
         try {
             String fomName=  "uav.xml";
@@ -96,15 +117,14 @@ public class UavSendString {
             flagCreator = false;
         }
         System.out.println();
-        LOGGER.info("     3. Join federation");
-        String[] joinModules = {"uav.xml"};
-        String federateName = "uav-send";
-        String federateType = "uav";
+        
+        LOGGER.info("     3. Federate " + federateName + " join federation " + federationExecutionName);
+
         rtia.joinFederationExecution(federateName, federateType, federationExecutionName, joinModules);
         mya.isCreator = flagCreator;
 
         System.out.println();
-        LOGGER.info("     4. Initialize Federate Ambassador");
+        LOGGER.info("     4. Initialize Federate Ambassador for federate " + federateName);
         mya.initialize(rtia, timeStepArg, uptdateTimeArg, lookaheadArg);
 
         System.out.println();
@@ -114,7 +134,8 @@ public class UavSendString {
         if (mya.isCreator){
             LOGGER.info("     5. After launch the other federate, press 'Enter' so this federate can register the Synchronization Point ");
             System.in.read();
-            HLAASCIIstring s = new HLAASCIIstringImpl("InitSync");
+            HLAASCIIstring s = new HLAASCIIstringImpl(mya.synchronizationPointName);
+            
             byte[] tagsyns = new byte[s.getEncodedLength()];
             ByteWrapper bw = new ByteWrapper(tagsyns);
             s.encode(bw);
@@ -125,7 +146,7 @@ public class UavSendString {
                 rtia.evokeCallback(BLOCKING_TIME);
             }
         } else {
-            LOGGER.info("     5S. Waiting for the creator of the Federation to register the Sync Point ");
+            LOGGER.info("     5.1. Waiting for the creator of the Federation to register the Sync Point ");
         }
 
         // Wait synchronization point announcement (announceSynchronizationPoint callback)
@@ -133,10 +154,15 @@ public class UavSendString {
             rtia.evokeCallback(BLOCKING_TIME);
         }
         // Informs the RTIG it is aware of the synchronization point "synchronizationPointName"
-        rtia.synchronizationPointAchieved(mya.synchronizationPointName);
+        try {
+            rtia.synchronizationPointAchieved(mya.synchronizationPointName);
+        } catch (SynchronizationPointLabelNotAnnounced synchronizationPointLabelNotAnnounced) {
+            synchronizationPointLabelNotAnnounced.printStackTrace();
+        }
 
         // Wait the callback federationSynchronized() 
-        while (((MyFederateAmbassador) mya).inPause)
+        //while (((MyFederateAmbassador) mya).inPause)
+        while (mya.inPause)
         {
             rtia.evokeCallback(BLOCKING_TIME);
         }
@@ -228,10 +254,29 @@ public class UavSendString {
                 }
             }
         } finally {
-            LOGGER.info("     9 Disconect from the rti");
-            rtia.disconnect();
+            LOGGER.info("     9 Disconect from the rti and kill the RTIG (if "
+                    + "launched by this federate.");
+            try{
+                rtia.disconnect();
+                rtiExecutor.killRTIG();
+            } catch (Exception e){
+                e.printStackTrace();
+            }
         }
     }
+
+    /**
+     * Lauch the RTIG
+     */
+    public void executeRTIG() {
+        rtiExecutor = new RTIExecutor();
+        try {
+            rtiExecutor.executeRTIG();
+        } catch (Exception e){
+            e.printStackTrace();
+        }
+    }
+
 
     public static void main(String[] args) throws Exception {
         try {
@@ -240,6 +285,7 @@ public class UavSendString {
             double lookahead = Double.valueOf(args[4]);
             new UavSendString().runFederate(timeStepArg, updateTimeArg, lookahead);
         } catch(NumberFormatException exception) {
+            // Default values
             new UavSendString().runFederate(10.0, 0.2, 0.1);
         }
 

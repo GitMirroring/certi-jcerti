@@ -87,7 +87,7 @@ public class OneFederateTARrti {
         try {
             rtia.connect(mya, CallbackModel.HLA_IMMEDIATE);
         } catch(Exception e){
-            if(!RTIExecutor.checkLocalHost())
+            if(!(RTIExecutor.checkLocalHost()))
                 throw new ConnectionFailed("Connection to the RTIG failed. You are trying to connect to a RTIG of an other machine, but no RTIG was found.");
             else
                 throw new ConnectionFailed("Connection to the RTIG failed. There is probably no RTIG running.");
