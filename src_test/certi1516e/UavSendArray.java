@@ -42,7 +42,7 @@ import java.util.logging.Logger;
  * federationSynchronized() for both federates.
  * </p><p>
  * This federate is called by the following command line, e.g.:
- * ant -DtimeStep=20 -DupdateTime=5 -Dlookahead=1 UAVSend1516e-run
+ * ant -DtimeStep=20 -DupdateTime=5 -Dlookahead=1 UAVarraySend1516e-run
  * <ul>
  * <li> lookahead: according to HLA, the federate promises it will not send any
  * message in the interval (h, h+lookahead), where 'h' is the current logical time.
