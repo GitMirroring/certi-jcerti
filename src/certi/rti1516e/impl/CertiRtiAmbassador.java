@@ -372,32 +372,33 @@ public class CertiRtiAmbassador implements RTIambassador {
         }
     }
 
-     /** The argument that has to be passed to createFederationExecution() is,
-     * according to the HLA 1516-2010 standard, the location of the FDD file on
-     * a possibly _remote_ file system, the file system where the RTIG is running.
-     * See https://www.sisostds.org/APIs.aspx (IEEE1516-2010_Java_API.zip), 
-     * java/src/hla/rti1516e/RTIambassador.java where is defined the method
-     * createFederationExecution(String federationExecutionName, URL[] fomModules),
-     * CERTI is written in C++ and is compliant with the C++ API that defines the 
-     * method with a string (std::wstring const & fomModule), where the FDD
-     * file is not a network resource. It is a private resource to the RTIG on 
-     * the local filesystem where the RTIG is running. See also joinFederationExecution.
-     * From the standard: 'The Create Federation Execution service shall create
-     * a new federation execution and add it to the set of supported federation
-     * executions. Each federation execution created by this service shall be
-     * independent of all other federation executions, and there shall be no 
-     * intercommunication within the RTI between federation executions.
-     * At least one FOM module shall be supplied.
-     * The FOM modules supplied shall result in a compliant FDD.
-     * The FOM module designators argument identifies the FOM modules that shall
-     * furnish the FDD for the federation execution to be created.'
-
-     /** Create a federation execution with the specified name and FDD file.
+    /** Create a federation execution with the specified name and FDD file
+     *  and add it to the set of supported federation executions.
+     *  Each federation execution created by this service shall be
+     *  independent of all other federation executions, and there shall be no 
+     *  intercommunication within the RTI between federation executions.
+     *  The federation name must be unique. This method will throw an exception
+     *  if a federation already exists with the specified name.
+     *  
+     *  This method assumes that the RTIG will have access to the FDD file
+     *  on its local file system. If the fddFile argument is not an absolute
+     *  path, then the CERTI RTIG will search for the file on a path specified by
+     *  its CERTI_FOM_PATH environment variable.
+     *  As of this writing, CERTI does not support specifying the FDD file
+     *  as a network resource like a URL or URI, so specifying the path
+     *  here is your only option.
+     *  
+     *  NOTE: This method signature is not in the standard for the Java API.
+     *  See https://www.sisostds.org/APIs.aspx (IEEE1516-2010_Java_API.zip).
+     *  Instead, the standard specifies the versions below, which take URLs
+     *  as arguments. However, CERTI's RTIG does not support retrieving these
+     *  files from a URL, so the methods below will not work.
+     *
      * @param federationExecutionName : name of the federation execution
-     * @param fomName : The file name or path and file name of the FED file on
+     * @param fddFilename : The file name or path and file name of the FED file on
      *   the machine that is executing the RTIG.
      */
-    public void createFederationExecution(String federationExecutionName, String fomName)
+    public void createFederationExecution(String federationExecutionName, String fddFilename)
             throws  ErrorReadingFDD,
                     CouldNotOpenFDD,
                     FederationExecutionAlreadyExists,
@@ -411,13 +412,13 @@ public class CertiRtiAmbassador implements RTIambassador {
             throw new RTIinternalError("Incorrect or empty federation execution name");
         }
 
-        if(fomName == null || fomName == "") {
+        if(fddFilename == null || fddFilename == "") {
             throw new RTIinternalError("Incorrect or empty FDD file name");
         }
 
         CreateFederationExecution1516E_V2 request = new CreateFederationExecution1516E_V2();
         request.setFederationName(federationExecutionName);
-        request.setFomName(fomName);
+        request.setFomName(fddFilename);
 
         try {
             processRequest(request);
@@ -437,6 +438,9 @@ public class CertiRtiAmbassador implements RTIambassador {
         }
 
     }
+    
+    // FIXME: The methods below that take multiple URLs need versions that
+    // take multiple strings, assuming that CERTI supports those (does it?).
 
     /**
      * The following implementations do not work if the federation is running in
@@ -458,8 +462,10 @@ public class CertiRtiAmbassador implements RTIambassador {
      * @param mimModule : optional MIM designator
      * @param logicalTimeImplementationName : Optional logical time implementation. If not provided, the RTI provided HLAfloat64Time
      * representation of logical time shall be used.
+     * @deprecated Use {@link createFederationExecution(String,String)}.
      */
     @Override
+    @Deprecated
     public void createFederationExecution(  String federationExecutionName,
                                             URL[] fomModules,
                                             URL mimModule,
@@ -536,8 +542,10 @@ public class CertiRtiAmbassador implements RTIambassador {
      * @param fomModules : set of FOM module designators
      * @param logicalTimeImplementationName : Optional logical time implementation. If not provided, the RTI provided HLAfloat64Time
      * representation of logical time shall be used.
+     * @deprecated Use {@link createFederationExecution(String,String)}.
      */
     @Override
+    @Deprecated
     public void createFederationExecution(  String federationExecutionName,
                                             URL[] fomModules,
                                             String logicalTimeImplementationName)
@@ -572,8 +580,10 @@ public class CertiRtiAmbassador implements RTIambassador {
      * @param federationExecutionName : name of the federation execution
      * @param fomModules : set of FOM module designators
      * @param mimModule : optional MIM designator
+     * @deprecated Use {@link createFederationExecution(String,String)}.
      */
     @Override
+    @Deprecated
     public void createFederationExecution(String federationExecutionName,
                                           URL[] fomModules,
                                           URL mimModule)
@@ -609,8 +619,10 @@ public class CertiRtiAmbassador implements RTIambassador {
      * furnish the FDD for the federation execution to be created.
      * @param federationExecutionName : name of the federation execution
      * @param fomModules : set of FOM module designators
+     * @deprecated Use {@link createFederationExecution(String,String)}.
      */
     @Override
+    @Deprecated
     public void createFederationExecution(  String federationExecutionName,
                                             URL[] fomModules)
             throws InconsistentFDD,
@@ -641,8 +653,10 @@ public class CertiRtiAmbassador implements RTIambassador {
      * furnish the FDD for the federation execution to be created.
      * @param federationExecutionName : name of the federation execution
      * @param fomModule : FOM module designator
+     * @deprecated Use {@link createFederationExecution(String,String)}.
      */
     @Override
+    @Deprecated
     public void createFederationExecution(  String federationExecutionName,
                                             URL fomModule)
             throws InconsistentFDD,
